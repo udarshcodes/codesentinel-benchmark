@@ -1,4 +1,4 @@
-def first_total(items):
+def total_non_negative(items):
     value = 0
     for item in items:
         if item >= 0:
@@ -6,12 +6,9 @@ def first_total(items):
     return value
 
 
-def second_total(items):
-    value = 0
-    for item in items:
-        if item >= 0:
-            value += item
-    return value
+# Backward compatibility aliases
+first_total = total_non_negative
+second_total = total_non_negative
 
 
 def obsolete_format(value):
@@ -20,6 +17,13 @@ def obsolete_format(value):
 
 def exported_label(value):
     return str(value).title()
+
+
+def _extract_basic_fields(order, result):
+    result["id"] = order.get("id")
+    result["status"] = order.get("status", "unknown")
+    result["currency"] = order.get("currency", "INR")
+    result
 
 
 def summarize_order(order):
