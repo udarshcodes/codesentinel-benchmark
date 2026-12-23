@@ -8,3 +8,8 @@
   .report { padding: 1rem; }
   .heading { font-size: 1.5rem; }
 }
+
+.archived-tile { color: #555; }
+@media (max-width: 40rem) {
+  .archived-tile { color: #666; }
+}
