@@ -1,0 +1,17 @@
+.panel {
+  border: 1px solid gray !important;
+  padding: 1rem !important;
+  margin: 0 !important;
+  color: #222 !important;
+  background: #fff !important;
+  display: block !important;
+}
+.hero-logo { font-size: 3rem; }
+.panel-active { color: green; }
+.panel-ready { border-color: green; }
+.panel-loading { opacity: .6; }
+.panel { padding: 2rem; }
+@media (max-width: 768px) {
+  .hero-logo { font-size: 1rem; }
+  .panel { padding: .5rem; }
+}

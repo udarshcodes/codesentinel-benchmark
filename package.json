@@ -1,0 +1,13 @@
+{
+  "name": "codesentinel-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline synthetic CodeSentinel QA fixtures",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "lodash": "4.17.20"
+  }
+}
