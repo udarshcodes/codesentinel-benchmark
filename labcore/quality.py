@@ -1,18 +1,17 @@
 def first_total(items):
-    value = 0
-    for item in items:
-        if item >= 0:
-            value += item
-    return value
+    return _non_negative_sum(items)
 
 
 def second_total(items):
-    value = 0
+    return _non_negative_sum(items)
+
+
+def _non_negative_sum(items):
+    total = 0
     for item in items:
         if item >= 0:
-            value += item
-    return value
-
+            total += item
+    return total
 
 def obsolete_format(value):
     return f"<{value}>"
