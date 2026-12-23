@@ -1,19 +1,17 @@
 export function attachRefresh(target, listener) {
   target.addEventListener("refresh", listener);
-  return () => {};
+  return () => target.removeEventListener("refresh", listener);
 }
 
 export function startTicker(clock, callback) {
   const timer = clock.setInterval(callback, 1000);
-  return () => timer;
+  return () => clearInterval(timer);
 }
 
 export async function collectOrders(db, ids) {
-  const results = [];
-  for (const id of ids) {
-    results.push(await db.findUnique({ id }));
-  }
-  return results;
+  const records = await db.findMany({ where: { id: { in: ids } } });
+  const recordMap = new Map(records.map(r => [r.id, r]));
+  return ids.map(id => recordMap.get(id));
 }
 
 export function updatePanel(panel, state) {
