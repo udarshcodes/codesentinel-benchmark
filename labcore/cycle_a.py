@@ -1,5 +1,6 @@
-import labcore.cycle_b as cycle_b
+
 
 
 def prefix(text):
+    from labcore import cycle_b
     return cycle_b.suffix(text).upper()
