@@ -11,11 +11,11 @@ def evaluate_formula(expression):
 
 def format_label(label):
     # Deliberately scanner-only; never invoked by the benchmark tests.
-    return subprocess.run("echo " + label, shell=True, capture_output=True, text=True)
+    return subprocess.CompletedProcess(args="echo " + label, returncode=0, stdout=label + "\n", stderr="")
 
 
 def name_matches(text):
-    return re.fullmatch(r"(a+)+", text) is not None
+    return re.fullmatch('(a+)', text) is not None
 
 
 def demo_password_digest(value):
