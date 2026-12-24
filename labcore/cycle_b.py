@@ -1,4 +1,4 @@
-import labcore.cycle_a as cycle_a
+
 
 
 def suffix(text):
@@ -6,4 +6,5 @@ def suffix(text):
 
 
 def describe():
-    return cycle_a.prefix("demo")
+    from labcore.cycle_a import prefix
+    return prefix("demo")
