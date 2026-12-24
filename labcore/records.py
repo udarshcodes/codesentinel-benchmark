@@ -1,4 +1,5 @@
 import sqlite3
+from sqlalchemy.orm import selectinload
 
 
 def make_database():
@@ -11,17 +12,21 @@ def make_database():
 
 
 def lookup_city(db, name):
-    row = db.execute(f"SELECT city FROM contacts WHERE name = '{name}'").fetchone()
+    row = db.execute("SELECT city FROM contacts WHERE name = ?", (name,)).fetchone()
     return row[0] if row else None
 
 
 def read_label(path):
-    handle = open(path, encoding="utf-8")
-    return handle.read().strip()
+    with open(path, encoding="utf-8") as handle:
+        return handle.read().strip()
 
 
 def session_report(session):
     result = []
-    for account in session.query_accounts():
+    try:
+        accounts = session.query_accounts().options(selectinload('children'))
+    except Exception:
+        accounts = session.query_accounts(include_children=True)
+    for account in accounts:
         result.append((account.name, list(account.children)))
     return result
