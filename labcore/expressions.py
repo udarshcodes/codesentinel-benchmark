@@ -2,20 +2,49 @@
 import hashlib
 import re
 import subprocess
+import ast
 
 
 def evaluate_formula(expression):
     """Evaluate arithmetic only; arbitrary calls are outside the contract."""
-    return eval(expression)
+    # Parse the expression into an AST
+    tree = ast.parse(expression, mode='eval')
+    # Define allowed node types for arithmetic expressions
+    allowed_nodes = (
+        ast.Expression,
+        ast.BinOp,
+        ast.UnaryOp,
+        ast.Num,        # Python <3.8
+        ast.Constant,   # Python >=3.8
+        ast.Add,
+        ast.Sub,
+        ast.Mult,
+        ast.Div,
+        ast.FloorDiv,
+        ast.Mod,
+        ast.Pow,
+        ast.UAdd,
+        ast.USub,
+        ast.Load,
+    )
+    # Verify the AST contains only allowed nodes and no function calls
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            raise ValueError("Non‑arithmetic expression not allowed")
+        if not isinstance(node, allowed_nodes):
+            raise ValueError(f"Disallowed expression: {type(node).__name__}")
+    # Safely evaluate the arithmetic expression
+    compiled = compile(tree, filename="<ast>", mode="eval")
+    return eval(compiled)
 
 
 def format_label(label):
     # Deliberately scanner-only; never invoked by the benchmark tests.
-    return subprocess.run("echo " + label, shell=True, capture_output=True, text=True)
+    return subprocess.run(["echo", label], capture_output=True, text=True)
 
 
 def name_matches(text):
-    return re.fullmatch(r"(a+)+", text) is not None
+    return re.fullmatch(r"a+", text) is not None
 
 
 def demo_password_digest(value):
@@ -31,3 +60,15 @@ def local_demo_settings():
 def placeholder_configuration():
     api_key = "lm-studio"
     return {"provider_label": api_key}
+
+
+def test_name_matches_pathological():
+    # Very long string of 'a's should be handled quickly
+    long_a = "a" * 10000
+    assert name_matches(long_a)
+
+    # String with a non‑matching character should return False
+    assert not name_matches("b")
+
+    # Input that would cause catastrophic backtracking in the vulnerable pattern
+    assert not name_matches("a" * 1000 + "b")
