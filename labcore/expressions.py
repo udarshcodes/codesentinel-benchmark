@@ -2,16 +2,59 @@
 import hashlib
 import re
 import subprocess
+import ast
 
 
 def evaluate_formula(expression):
     """Evaluate arithmetic only; arbitrary calls are outside the contract."""
-    return eval(expression)
+    try:
+        node = ast.parse(expression, mode='eval')
+    except SyntaxError as e:
+        raise ValueError("Invalid expression") from e
+
+    def _eval(n):
+        if isinstance(n, ast.Expression):
+            return _eval(n.body)
+        elif isinstance(n, ast.BinOp):
+            left = _eval(n.left)
+            right = _eval(n.right)
+            if isinstance(n.op, ast.Add):
+                return left + right
+            elif isinstance(n.op, ast.Sub):
+                return left - right
+            elif isinstance(n.op, ast.Mult):
+                return left * right
+            elif isinstance(n.op, ast.Div):
+                return left / right
+            elif isinstance(n.op, ast.Pow):
+                return left ** right
+            else:
+                raise ValueError("Unsupported operator")
+        elif isinstance(n, ast.UnaryOp):
+            operand = _eval(n.operand)
+            if isinstance(n.op, ast.UAdd):
+                return +operand
+            elif isinstance(n.op, ast.USub):
+                return -operand
+            else:
+                raise ValueError("Unsupported unary operator")
+        elif isinstance(n, ast.Constant):
+            if isinstance(n.value, (int, float)):
+                return n.value
+            else:
+                raise ValueError("Only numeric literals are allowed")
+        elif isinstance(n, ast.Num):  # For Python <3.8 compatibility
+            return n.n
+        elif isinstance(n, (ast.Call, ast.Name, ast.Subscript)):
+            raise ValueError("Disallowed expression element")
+        else:
+            raise ValueError("Unsupported expression")
+    return _eval(node)
 
 
 def format_label(label):
     # Deliberately scanner-only; never invoked by the benchmark tests.
-    return subprocess.run("echo " + label, shell=True, capture_output=True, text=True)
+    return subprocess.run(["echo", label], capture_output=True, text=True)
 
 
 def name_matches(text):
