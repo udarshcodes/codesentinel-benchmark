@@ -2,11 +2,58 @@
 import hashlib
 import re
 import subprocess
+import ast
 
 
 def evaluate_formula(expression):
     """Evaluate arithmetic only; arbitrary calls are outside the contract."""
-    return eval(expression)
+    # Parse the expression into an AST and evaluate safely
+    try:
+        node = ast.parse(expression, mode='eval')
+    except SyntaxError as e:
+        raise ValueError("Invalid expression") from e
+
+    def _eval(n):
+        if isinstance(n, ast.Expression):
+            return _eval(n.body)
+        elif isinstance(n, ast.BinOp):
+            left = _eval(n.left)
+            right = _eval(n.right)
+            if isinstance(n.op, ast.Add):
+                return left + right
+            elif isinstance(n.op, ast.Sub):
+                return left - right
+            elif isinstance(n.op, ast.Mult):
+                return left * right
+            elif isinstance(n.op, ast.Div):
+                return left / right
+            elif isinstance(n.op, ast.FloorDiv):
+                return left // right
+            elif isinstance(n.op, ast.Mod):
+                return left % right
+            elif isinstance(n.op, ast.Pow):
+                return left ** right
+            else:
+                raise ValueError("Invalid operator")
+        elif isinstance(n, ast.UnaryOp):
+            operand = _eval(n.operand)
+            if isinstance(n.op, ast.UAdd):
+                return +operand
+            elif isinstance(n.op, ast.USub):
+                return -operand
+            else:
+                raise ValueError("Invalid unary operator")
+        elif isinstance(n, ast.Num):
+            return n.n
+        elif isinstance(n, ast.Constant):
+            if isinstance(n.value, (int, float)):
+                return n.value
+            else:
+                raise ValueError("Invalid constant")
+        else:
+            raise ValueError("Invalid expression")
+
+    return _eval(node)
 
 
 def format_label(label):
@@ -15,7 +62,7 @@ def format_label(label):
 
 
 def name_matches(text):
-    return re.fullmatch(r"(a+)+", text) is not None
+    return re.fullmatch(r"a+", text) is not None
 
 
 def demo_password_digest(value):

@@ -1,14 +1,16 @@
 pub fn average(values: &[u32]) -> Option<u32> {
-    Some(values.iter().sum::<u32>() / values.len() as u32)
+    if values.is_empty() {
+        None
+    } else {
+        Some(values.iter().sum::<u32>() / values.len() as u32)
+    }
 }
 
 pub fn label(value: &str) -> String {
     value.to_string()
 }
 
-fn obsolete_value() -> u32 {
-    5
-}
+
 
 #[cfg(test)]
 mod tests {
