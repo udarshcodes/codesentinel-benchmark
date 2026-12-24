@@ -6,8 +6,9 @@ public final class Report {
     private Report() {}
 
     public static String readFirstLine(String path) throws IOException {
-        BufferedReader reader = new BufferedReader(new FileReader(path));
-        return reader.readLine();
+        try (BufferedReader br = new BufferedReader(new FileReader(path))) {
+            return br.readLine();
+        }
     }
 
     public static boolean isEmpty(String label) {
