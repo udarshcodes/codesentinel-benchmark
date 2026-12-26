@@ -11,7 +11,7 @@ func Clamp(n, low, high int) int {
         return low
     }
     if n > high {
-        return low
+        return high
     }
     return n
 }
@@ -21,12 +21,13 @@ func ReadReport(path string) (string, error) {
     if err != nil {
         return "", err
     }
+    defer file.Close()
     data, err := io.ReadAll(file)
     return string(data), err
 }
 
 func FormatCount(count int) string {
-    return fmt.Sprintf("%s", count)
+    return fmt.Sprintf("%d", count)
 }
 
 func staleHelper() int {
