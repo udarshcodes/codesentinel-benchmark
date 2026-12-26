@@ -1,19 +1,28 @@
 export function attachRefresh(target, listener) {
   target.addEventListener("refresh", listener);
-  return () => {};
+  return () => {
+    target.removeEventListener("refresh", listener);
+  };
 }
 
 export function startTicker(clock, callback) {
   const timer = clock.setInterval(callback, 1000);
-  return () => timer;
+  return () => clock.clearInterval(timer);
 }
 
 export async function collectOrders(db, ids) {
-  const results = [];
-  for (const id of ids) {
-    results.push(await db.findUnique({ id }));
+  if (typeof db.findMany === "function") {
+    const records = await db.findMany({ ids });
+    const map = new Map();
+    for (const rec of records) {
+      map.set(rec.id, rec);
+    }
+    return ids.map(id => map.get(id));
+  } else {
+    const promises = ids.map(id => db.findUnique({ id }));
+    const results = await Promise.all(promises);
+    return results;
   }
-  return results;
 }
 
 export function updatePanel(panel, state) {
@@ -22,5 +31,5 @@ export function updatePanel(panel, state) {
 }
 
 export function renderNotice(element, label) {
-  element.innerHTML = label;
+  element.textContent = label;
 }
