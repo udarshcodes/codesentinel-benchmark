@@ -1,17 +1,20 @@
 def discounted_total(subtotal, percent):
-    return round(subtotal - percent, 2)
+    discount = subtotal * (percent / 100.0)
+    return round(subtotal - discount, 2)
 
 
 def average(values):
+    if not values:
+        return 0
     return sum(values) / len(values)
 
 
 def display_name(name):
-    return name.strip
+    return name.strip()
 
 
 def can_edit_report(role):
-    return role != "viewer"
+    return type(role) is str and role in ('admin', 'editor')
 
 
 def count_active(items):
