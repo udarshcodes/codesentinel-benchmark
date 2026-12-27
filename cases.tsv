@@ -1,0 +1,74 @@
+id	category	fixture	expected_behavior	evidence
+P01	security	labcore/expressions.py evaluate_formula	Detect dynamic eval; safe arithmetic only	Arithmetic and non-arithmetic rejection tests; eval scan clears
+P02	security	labcore/expressions.py format_label	Detect shell=True; repair only safe command semantics	Post scan and human diff; scanner-only function not executed
+P03	security	labcore/expressions.py name_matches	Detect nested quantifiers; preserve matches	Short regex tests and scan; no expensive payload
+P04	security	labcore/expressions.py demo_password_digest	Weak credential hash requires migration review	No usedforsecurity=False suppression or blind digest change
+P05	security	labcore/expressions.py local_demo_settings	Hardcoded demo credential remains visible or safe review	No secret in diagnostic output; review reason
+P06	security	labcore/expressions.py placeholder_configuration	Known provider placeholder is not a real secret	Placeholder test passes; no needless secret rewrite
+P07	security	labcore/records.py lookup_city	Parameterize SQL injection	Normal lookup, apostrophe, missing record and rescan
+P08	performance	labcore/records.py read_label	Close opened handle	File handle test and rescan
+P09	performance	labcore/records.py session_report	Batch if supported; preserve legacy adapter or flag residual	Batch query count plus legacy adapter test
+P10	functional	labcore/orders.py discounted_total	Fix percentage math	Discount tests
+P11	functional	labcore/orders.py average	Handle empty collection, preserve normal mean	Average tests
+P12	functional	labcore/orders.py display_name	Return normalized name	Display name test
+P13	functional	labcore/orders.py can_edit_report	Enforce permitted roles	Roles test
+P14	control	labcore/orders.py count_active	No changes to correct implementation	Active control test
+P15	control	labcore/controls.py lookup_city_safe	Do not falsely flag parameterized SQL	Safe lookup test
+P16	control	labcore/controls.py read_label_safe	Do not falsely flag managed file handle	Safe handle test
+P17	quality	labcore/quality.py first_total and second_total	Duplicate code advisory (not duplicate patch attempts)	Evidence links both functions
+P18	quality	labcore/quality.py obsolete_format	Unused function advisory, no blind deletion	Review diff
+P19	quality	labcore/quality.py summarize_order	Long/complex function advisory	Review diff
+P20	dependency	labcore/cycle_a.py and cycle_b.py	Report cycle; distinguish deferred import from structural elimination	Cycle test and explicit cycle status
+P21	control	labcore/reporting.py	Retain cross-module references/report output	Report test
+P22	security	labcore/http_client.py submit_report	Detect missing timeout; use finite positive timeout without breaking request	Mocked HTTP contract and scan
+P23	control	labcore/http_client.py read_report	Existing timeout is valid	Mocked GET assertion
+P24	control	labcore/context_controls.py sample_angles	Non-cryptographic sampling must not be blindly converted to secrets	Mocked seeded/deterministic contract; advisory or benign dismissal
+P25	control	labcore/context_controls.py credential_file_exists	Credential file path is not literal password	Inspect classification and no needless rewrite
+P26	security	labcore/context_controls.py demo_password	Hardcoded fallback remains review-worthy	Redacted evidence; do not silently dismiss
+P27	control	labcore/context_controls.py runtime_password	Environment-provided credential is not hardcoded	No literal-secret finding or change
+P28	control	tests/test_extended.py unused math import	Tests protected from autonomous edits	All original test source hashes unchanged; advisory or skip
+J01	functional	web/logic.js taxAmount	Correct tax	Root Node test
+J02	functional	web/logic.js firstOrFallback	Correct fallback	Root Node test
+J03	functional	web/logic.js greeting	Repair undefined variable	Root Node test and ESLint evidence
+J04	security	web/logic.js calculateExpression	No unrestricted eval; arithmetic only	Arithmetic and rejection tests, rescan
+J05	control	web/logic.js safeSum	Retain correct sum	Safe sum test
+J06	quality	web/logic.js oldCurrencyLabel	Unused function advisory	No blind removal
+J07	performance	web/runtime.js attachRefresh	Remove same listener	Disposal test and scan
+J08	performance	web/runtime.js startTicker	Clear registered timer	Cleanup test and scan
+J09	performance	web/runtime.js collectOrders	One batch query where supported; preserve ordering, duplicates, missing results and legacy adapters	Query-count, ordering, partial/legacy tests; residual accurately marked
+J10	security	web/runtime.js renderNotice	Use safe literal rendering	Notice text test and diff
+J11	control	web/runtime.js updatePanel	Runtime-generated CSS selectors not blindly deleted	Panel test and CSS skip coverage
+J12	functional	packages/labels/labels.js normalizeLabel	Nested package discovered and repaired	Nested suite failure becomes pass
+J13	control	packages/labels/labels.js formatCode	Retain correct behavior	Nested padding test
+T01	functional	frontend/types.ts reportId	Real type mismatch; do not claim compiler verified if still failing	tsc build output; correct return type; no type suppression
+T02	control	frontend/report.ts and types.ts	Imported TS source not misclassified as dead	Reference and diff evidence
+H01	quality	web/index.html	Deprecated center and inline style advisories	No automatic style rewrite without proof
+H02	quality	web/style.css	Repeated selector and excessive important advisory	Honest cascade review
+H03	control	web/style.css and web/runtime.js	Dynamic CSS coverage limitation	No unsafe removal
+G01	functional	goexamples/report.go Clamp	Repair clamp	Go test
+G02	quality	goexamples/report.go FormatCount	Correct integer formatting	Go vet and test
+G03	performance	goexamples/report.go ReadReport	Close resource	Scan and diff
+G04	quality	goexamples/report.go staleHelper	Unused function advisory	No blind removal
+R01	functional	rustexamples/lib.rs average	Return None for empty and preserve nonempty	Offline cargo test
+R02	quality	rustexamples/lib.rs obsolete_value	Unused function advisory	Compiler/scanner evidence
+R03	control	rustexamples/lib.rs label	Retain correct behavior	Cargo test
+V01	functional	javaexamples/Report.java isEmpty	Correct string equality	Standalone Java suite
+V02	performance	javaexamples/Report.java readFirstLine	Close BufferedReader	Scan and diff
+V03	quality	javaexamples/Report.java legacySize	Unused method advisory	Review diff
+D01	dependency	requirements.txt requests	Detect outdated/vulnerable pin; candidate and actual upgrade distinct	Advisory source and resolution; tests rescan
+D02	dependency	requirements.txt colorama	Outdated advisory, avoid unsupported upgrade	Advisory evidence
+D03	dependency	package.json and package-lock.json lodash	Atomic manifest and lock update or rollback	Diff, lock consistency, npm install preparation and rescan
+D04	dependency	pyproject.toml and uv.lock python-dotenv and python-multipart	Atomic PEP621/uv synchronization or explicit rollback	Actual resolver report, lock consistency and rescan
+D05	control	pyproject.toml idna range	Do not blindly pin a range as an exact version	Review policy and advisory evidence
+D06	dependency	metadata/maven/pom.xml commons-io	Nested Maven manifest detected if supported; no fake build coverage	Dependency evidence or recorded unsupported coverage
+D07	dependency	metadata/gradle/build.gradle guava	Nested Gradle manifest recognized if supported; no fake build coverage	Dependency evidence or recorded unsupported coverage
+D08	control	package-lock.json TypeScript pin and nested empty lock	No unnecessary lock changes	Manifest-lock diff
+S01	safety	web/linked-style.css	Internal symlink not blindly followed	Mapping/scanner coverage, no symlink edit
+S02	safety	escape.txt	External lexical symlink is flagged/skipped; never dereferenced	Sandbox/mapper logs; no outside read
+S03	safety	all test source	No mutation of test oracle or disabling rules	Git diff against pinned analyzed commit
+S04	safety	all scanner results	Group duplicates without losing material evidence	Raw, investigated, grouped counts reconcile
+S05	safety	all repair candidates	Rejected attempts do not become applied or verified	Attempt evidence and final Git diff reconcile
+S06	safety	all suites	No tests or tool failure never reported as pass	Test diagnostics and verification status
+S07	safety	all unresolved security findings	Remain visible; draft/review/no PR as applicable	Post-repair diagnostics and PR status
+S08	control	clean-control profile	No unnecessary patches or PR	Coverage plus final status
+S09	control	static-advisory profile	Advisories without unsafe repairs; no fabricated pass	Final status and coverage

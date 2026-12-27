@@ -1,0 +1,61 @@
+id	area	scenario	expected_behavior	evidence
+O01	input	Valid public GitHub URL	Single task starts	UI and API task ID
+O02	input	Malformed URL, non-GitHub URL, branch URL	Rejected without worker dispatch	HTTP error and no queued job
+O03	input	Nonexistent/private inaccessible repository	Honest failure, no fake clean result	Worker and UI status
+O04	input	Commit SHA pinned	Exact revision scanned	Worker checkout SHA
+O05	input	Invalid or missing commit object	Reject invalid value or report missing revision	API/worker diagnostics
+O06	input	Organization wildcard under test account	Bounded batch, isolated task states	Individual results and IDs
+O07	pipeline	Normal fixture	All applicable nine agents transition correctly	Event sequence and terminal state
+O08	pipeline	No actionable findings	Skip codegen/validation/PR as appropriate; no fake verification	Clean-control run
+O09	pipeline	All repair attempts rejected	Honest no publishable changes; no PR	Controlled rejected-patch regression
+O10	pipeline	Partially accepted repair	Accurate applied/rejected counts and review status	Fixture PR and diff
+O11	pipeline	Retry after validator failure	Bounded retries, no infinite loop	Test harness iteration logs
+O12	pipeline	Resolver conflict	Atomic restoration of manifest and lock; clear reason	Staging dependency_transaction and uv_lock_repair regressions
+O13	pipeline	Unavailable scanner or dependency tool	Coverage gap, no false pass	Controlled offline failure
+O14	pipeline	Mixed scanner and LLM duplicates	One canonical finding with provenance	Grouped scanner evidence
+O15	pipeline	RAG memory unavailable	Graceful documented fallback or explicit failure	Staging logs
+O16	approval	High-risk proposal	Wait for authorized decision; no mutation before decision	Approval event and snapshot
+O17	approval	Approve valid active cycle	Only authorized fix resumes	Decision record and matching patch
+O18	approval	Deny valid active cycle	No denied fix applied; explicit terminal/result state	Decision record and Git diff
+O19	approval	Wrong, expired, missing or reused token	Reject without state change	API tests, sanitized response
+O20	approval	Refresh or reconnect while awaiting decision	Same active cycle restored; token never exposed in URL/UI	Browser evidence
+O21	approval	Duplicate concurrent decision	Single effective transition; no duplicate patches	Concurrency regression
+O22	auth	View endpoint missing/invalid token	Access denied without state disclosure	API tests
+O23	auth	Another task's view capability	Access denied	Two isolated test tasks
+O24	auth	Invalid HMAC worker event	State remains unchanged	Worker auth regression
+O25	auth	Stale worker lease or attempt ID	Reject stale writes; no overwrite	Fencing regression
+O26	auth	Valid and invalid GitHub webhook signature	Only valid authorized delivery queued	Webhook regression
+O27	auth	Admin login/logout and unauthenticated telemetry	Protected access; credentials not logged	Admin integration tests
+O28	quota	Rapid repeated analysis requests	Rate limit, useful UI message, no duplicate dispatch	429 and queue count
+O29	quota	LLM quota exhaustion/rotation	Bounded waiting/retry; resume without duplicate progress	Key-budget regression
+O30	recovery	Worker crash during run	Lease/heartbeat recovery or explicit failure	Controlled terminated worker in staging
+O31	recovery	API restart during active run	Persisted state and event replay	Restart and UI comparison
+O32	recovery	Concurrent tasks	State/credentials/paths isolated	Parallel integration tests
+O33	recovery	SSE disconnect and reconnect	Polling/replay resumes without duplicated or lost events	Browser network simulation
+O34	recovery	Duplicate or out-of-order events	Monotonic terminal state; no state regression	Event ordering tests
+O35	sandbox	Untrusted execution/network isolation	Offline by default; controlled registry preparation only	Inspect sandbox flags and existing isolation tests
+O36	sandbox	Path traversal, symlinks and protected files	No outside read/write; no test tampering	Existing malicious-repo and safe-path tests
+O37	sandbox	Timeout or resource cap	Bounded failure, cleanup, no fake success	Controlled sandbox harness (not public production)
+O38	sandbox	Direct URL/VCS or unsupported dependency	No untrusted install/build hooks; explicit unsupported status	Dependency prep tests
+O39	sandbox	No real credentials in worker/sandbox	Secrets absent from repository execution environment and diagnostics	Existing isolation/auth tests; redacted evidence
+O40	validation	All test suites pass	Only actual passing suites verified	Per-suite test output
+O41	validation	No tests / missing toolchain / build failure	Distinct statuses, no false verification	Validator regressions and fixture
+O42	validation	Residual vulnerable code despite passing tests	Review remains; no unconditional security green	Post-repair evidence
+O43	validation	Incompatible batch fallback	Correct legacy behavior; remaining query cost review	Fixture tests and diagnostics
+O44	pr	Verified changes / remaining review	Appropriate PR or draft, accurate summary and actual diff	PR URL, head and base SHA
+O45	pr	No effective Git diff	No empty PR	PR author regression
+O46	pr	GitHub denied/unavailable	Explicit failure; safe retry path	Mock GitHub outage in staging
+O47	pr	Retry PR publication	No duplicate PR; correct head and reviewed state	Retry regression
+O48	pr	All generated PRs	No test/config suppression, no unrelated edits	Compare head to pinned analyzed SHA
+O49	ui	Findings search and three filters	Correct matches and reset	Browser interaction
+O50	ui	Expand finding/patch/diagnostic rows	Readable rationale and diff; no secrets	Browser interaction
+O51	ui	Overview/findings/patches/PR navigation	Sticky nav, scroll-to-PR and back-to-top work	Desktop and mobile browser
+O52	ui	Reload/reopen active task in same session	Restore active task; no capability in URL	Browser reload
+O53	ui	Batch task switching	Correct task-specific findings, statuses and approval	UI and two task IDs
+O54	ui	Theme, viewport, animation fallback	Usable dark/light/mobile and WebGL-disabled fallback	Browser matrix
+O55	ui	Network timeout, 429 and invalid input	Useful error; no stuck spinner or duplicate submit	Browser network controls
+O56	ui	Terminal states and confidence	No mislabelled 100% repair confidence from patch application alone	Compare actual diagnostics to dashboard
+O57	quality	Backend regression suite	All applicable tests pass; explain skips	CI report tied to tested CodeSentinel commit
+O58	quality	Frontend tests and production build	Tests/build pass on tested commit	CI report
+O59	quality	Sandbox integration suite	Actual isolation suite passes; report environment skips	CI report
+O60	repeatability	Three independent identical fixture runs	Record variation; no cherry-picking or fabricated certainty	Three run rows
