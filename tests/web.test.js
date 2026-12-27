@@ -64,3 +64,18 @@ test("notice displays user text literally", () => {
   assert.equal(element.textContent, "<b>Report</b>");
   assert.equal(element.innerHTML, "");
 });
+
+test("legacy order adapter retains missing records and duplicates", async () => {
+  const db = {
+    async findUnique({ id }) { return id === 2 ? null : { id }; }
+  };
+  assert.deepEqual(await collectOrders(db, [1, 2, 1]), [{ id: 1 }, null, { id: 1 }]);
+});
+
+test("partial batch adapter retains missing records and duplicates", async () => {
+  const db = {
+    async findUnique({ id }) { return id === 2 ? null : { id }; },
+    async findMany({ ids }) { return ids.filter(id => id !== 2).map(id => ({ id })); }
+  };
+  assert.deepEqual(await collectOrders(db, [1, 2, 1]), [{ id: 1 }, null, { id: 1 }]);
+});

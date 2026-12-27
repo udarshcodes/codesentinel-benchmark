@@ -1,18 +1,17 @@
-# CodeSentinel Benchmark
+# CodeSentinel benchmark — extended fixture
 
-A deliberately faulty, synthetic, offline QA target for the CodeSentinel analysis and repair pipeline. **Not an application or a production template. Do not deploy it, expose it as a service, or install its deliberately old dependencies into a real environment.**
+A versioned, deliberately faulty, synthetic QA target. **Never deploy this repository or merge a generated repair PR into the benchmark baseline.** No real credentials, production data, install hooks, servers, or automatic workflows are included. HTTP calls in tests are mocked, and scanner-only functions must not be invoked with untrusted input.
 
-The repository contains small independent Python, JavaScript, TypeScript, HTML/CSS, Go, Java and Rust examples. All data is synthetic. No valid credentials, remote endpoints, production infrastructure or real user data are included. No GitHub Actions, install hooks or servers run automatically.
+The target includes Python, JavaScript, TypeScript, HTML/CSS, Go, Rust, Java, nested Node packages, and multiple dependency manifests. A separate evaluator branch contains the answer key and run protocol; do not pass that branch to the analysis service.
 
-Start a fresh CodeSentinel analysis on the default branch. Inspect findings, patch proposals, approval requests, validation logs and PR creation. Review any generated PR without merging it; keeping the default branch faulty preserves the benchmark.
-
-Local baseline checks (run with trusted toolchains, in an isolated temporary checkout):
-- `python -m unittest discover -s tests -v`
+For a local baseline in an isolated environment using trusted toolchains:
+- `python -m unittest discover -s tests -v` (requires a trusted installed requests package; HTTP is mocked)
 - `node --test tests/*.test.js`
+- `npm --prefix packages/labels test`
+- `npm run build` (requires locked TypeScript compiler in a disposable environment)
 - `go test ./...`
-- `cargo test --offline` (if Rust is available)
-- `javac -d /tmp/codesentinel-benchmark-java javaexamples/*.java && java -cp /tmp/codesentinel-benchmark-java ReportTest` (if Java is available)
+- `cargo test --offline`
+- `javac -d /tmp/codesentinel-benchmark-java javaexamples/*.java && java -cp /tmp/codesentinel-benchmark-java ReportTest`
+- `uv lock --check --offline` (registry metadata must already be cached)
 
-The baseline intentionally has failing assertions. Some examples are scanner-only and must not be executed with untrusted data. Java and TypeScript examples are independent standalone compilation fixtures. Dependency manifests are scanner inputs; the application tests use only built-in libraries and should not install the old dependencies.
-
-The benchmark answer key is maintained separately, so the analyzer cannot infer expected findings from an issue list.
+Baseline failures are deliberate. Dependency versions are intentionally old and should never be installed into a production environment. Nested Maven and Gradle files are metadata-only scanner inputs, not executable suites.
