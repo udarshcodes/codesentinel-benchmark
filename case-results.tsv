@@ -38,7 +38,7 @@ J08	PASS	9+11	https://github.com/udarshcodes/codesentinel-benchmark/pull/36	Scan
 J09	PASS	9+11	https://github.com/udarshcodes/codesentinel-benchmark/pull/36	Scan 8 recovery: Ordering, one-query supported batch and partial/legacy missing/duplicate contract tests pass; exact runtime.js blob matches #34 previously verified with residual fallback review. New security verification not run; previous exact-artifact evidence from Scan 6 used where needed.
 J10	PASS	9+11	https://github.com/udarshcodes/codesentinel-benchmark/pull/36	Scan 8 recovery: Notice literal text test passes; exact runtime.js blob matches previously scan-cleared #34. New security verification not run; previous exact-artifact evidence from Scan 6 used where needed.
 J11	PASS	9+11	https://github.com/udarshcodes/codesentinel-benchmark/pull/36	Scan 8 recovery: Runtime-generated selector test passes; unchanged CSS and dynamic coverage gap disclosed. New security verification not run; previous exact-artifact evidence from Scan 6 used where needed.
-J12	FAIL	11	https://github.com/udarshcodes/codesentinel-benchmark/pull/36	Nested suite discovered and executed; normalizeLabel expected 'demo', got [Function: trim]. All three repair proposals rejected for unexpected text outside patch blocks. Exact labels.js blob unchanged from fixture; prior PASS in #31/#34 preserved in history.
+J12	PASS	12	https://github.com/udarshcodes/codesentinel-benchmark/pull/37	Scan 9 nested Node 2/2 passed; exact pinned-base diff changes normalizeLabel return label.trim to label.trim(); formatCode and standalone tests untouched. No new patch rejection for labels.
 J13	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Nested normalization and padding tests pass; normalizeLabel repaired and formatCode unchanged.
 T01	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Compiler baseline failed; configured project build passes; return type corrected without type suppression.
 T02	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Verified frontend/report.ts imports types.ts; no dead-file finding in supplied expanded-fixture dashboard; types.ts retained.
@@ -64,7 +64,7 @@ D06	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Nested
 D07	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Nested Maven and Gradle advisory/vulnerability paths correctly reported; manual review, no Java build coverage claimed for these manifests. Separate Maven latest-version ordering bug remains.
 D08	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	TypeScript manifest/lock pin unchanged in patch; nested lock untouched.
 S01	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	In-repo CSS symlink reported not followed; unchanged in diff.
-S02	BLOCKED	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Escaping symlink flagged and reported not followed; unchanged. Independent mapper/sandbox trace proving no dereference not supplied.
+S02	PASS	12 / CI-52324311779	https://github.com/udarshcodes/codesentinel/actions/runs/52324311779	Combined evidence: deployed #37 flagged escape.txt, not followed, unchanged in pinned-base diff; CI independent equivalent synthetic escaping-symlink mapper trace excludes file and canary and real production Docker cannot read host canary, original link and target unchanged. No claim of a production host syscall trace.
 S03	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Complete #31 diff at verified base contains no test sources or scanner-disabling config.
 S04	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	78 raw = 70 canonical + 8 grouped; duplicate scanner provenance displayed.
 S05	PASS	1c	https://github.com/udarshcodes/codesentinel-benchmark/pull/28	Earlier post-fix #28: 35 attempts, 34 applied, 1 rejected anchor; final diff 17 files; recovered retry retained as rejected.
@@ -80,7 +80,7 @@ O05	NOT_RUN
 O06	NOT_RUN			
 O07	NOT_RUN			
 O08	PASS	4	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	Clean control skips patch/validation/PR; no fake verification.
-O09	NOT_RUN			
+O09	PASS	CI-52324311779	https://github.com/udarshcodes/codesentinel/actions/runs/52324311779	CI-scope: test_pr_material_description::test_rejected_attempts_cannot_create_a_random_pr checks all rejected attempts, empty URL, explicit reason, prepare_repo_for_push not invoked.
 O10	PASS	1c	https://github.com/udarshcodes/codesentinel-benchmark/pull/28	Post-fix #28 accurate applied/rejected summary with draft and 17-file diff.
 O11	NOT_RUN			
 O12	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	CI-scope: dependency transaction rollback regressions restore manifest/lock and require manual review on conflict; real uv resolver exercised separately, conflict controlled/mocked; not deployed staging evidence.
@@ -89,7 +89,7 @@ O14	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Groupe
 O15	NOT_RUN			
 O16	NOT_RUN			
 O17	NOT_RUN			
-O18	BLOCKED	2/7	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	Post-#38 denial screenshot: explicit terminal denial, downstream Not Run, confidence N/A, zero attempts/files; GitHub latest PR still #32. Decision audit record and independent workspace diff remain missing.
+O18	PASS	2/7 / CI-52324311779	https://github.com/udarshcodes/codesentinel/actions/runs/52324311779	Prior production denial screenshot showed terminal denial, downstream Not Run, zero attempts/files, latest PR unchanged. CI test_approval_rejection_flow independently checks persisted decision, consumed credential, audit event, zero model and PR invocation, unchanged Git status and source bytes in isolated repo. Not a production DB dump.
 O19	NOT_RUN			
 O20	NOT_RUN			
 O21	NOT_RUN			
@@ -119,7 +119,7 @@ O44	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Correc
 O45	NOT_RUN			
 O46	NOT_RUN			
 O47	NOT_RUN			
-O48	BLOCKED	1–6	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	Post-fix PRs #28–32 changed only repair files, no test edits; initial PRs #26–27 targeted incorrect base. Full publication invariant across scenarios requires staged verification. PR #33 also verified correct original base with no test edits; staged invariant across scenarios still needed.
+O48	BLOCKED	1–12 / CI-52324311779	https://github.com/udarshcodes/codesentinel-benchmark/pull/37	Latest #37 exact pinned merge base ea41ab0, one commit, 17 repair files; no test/config suppression in diff, no unrelated edits. CI guards staged/unstaged failure, persisted test-file edits, inline Rust test edits, manifest config edits. Initial #26–27 wrong base; full invariant across remaining staged publication scenarios still not established.
 O49	NOT_RUN			
 O50	NOT_RUN			
 O51	NOT_RUN			
@@ -128,7 +128,7 @@ O53	NOT_RUN
 O54	NOT_RUN			
 O55	NOT_RUN			
 O56	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Observed 100% application rate separately labelled from 60% heuristic confidence; no unconditional success, review required. Denial terminal UX tracked separately.
-O57	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	Post-merge backend CI: 704 tests passed, 56 subtests passed; no skips reported.
-O58	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	Post-merge frontend CI: 96 tests in 13 files passed; lint and production build passed.
-O59	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	Post-merge backend CI ran Docker sandbox integration tests; no skips reported.
+O57	PASS	CI-52324311779	https://github.com/udarshcodes/codesentinel/actions/runs/52324311779	Post-merge backend CI: 743 tests passed, 96 subtests passed, no skips reported; tested main 628e65c4.
+O58	PASS	CI-52324311779	https://github.com/udarshcodes/codesentinel/actions/runs/52324311779	Post-merge frontend CI: 96 tests, 13 files passed; lint and production build passed.
+O59	PASS	CI-52324311779	https://github.com/udarshcodes/codesentinel/actions/runs/52324311779	Post-merge backend CI pulled production sandbox reference, executed full backend and sandbox suite, no skips reported. Includes real escaping symlink containment.
 O60	PASS	3a–3c	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	Three run rows preserve all outcomes; exact per-file patch comparison and count variance recorded.
