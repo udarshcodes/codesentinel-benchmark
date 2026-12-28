@@ -1,6 +1,6 @@
 # Results ledger
 
-Status: **six deployed runs recorded; full benchmark pending**. Local fixture baseline is recorded in README. Keep all runs, including failures and partial results.
+Status: **seven deployed runs recorded; full benchmark pending**. Local fixture baseline is recorded in README. Keep all runs, including failures and partial results.
 
 | Run | Profile | CodeSentinel SHA | Fixture SHA | Raw findings | Canonical | Planned | Patch attempts | Applied | Rejected | Scan-cleared | Test-verified | Review | Duration | PR / outcome |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -8,7 +8,9 @@ Status: **six deployed runs recorded; full benchmark pending**. Local fixture ba
 | 1b | benchmark-360 (after CodeSentinel PR #35) | 97035f7aed802df4427142776584368348ca0dc4 (merged main; deployed SHA not independently logged) | ea41ab041b2ce01bbdce2f2096cc5d23e12976c7 (fixture; checkout SHA not independently logged) | 77 | 69 | 32 | 34 | 34 | 0 | 17 | 12 | 10 | Not recorded | [Draft #27](https://github.com/udarshcodes/codesentinel-benchmark/pull/27); validation passed; security review required; incorrect PR base |
 | 1c | benchmark-360 (after CodeSentinel PR #36) | ca8b2f6e2ed914f9f2c07871f137cccd457c7353 (merged main; deployed SHA not independently logged) | ea41ab041b2ce01bbdce2f2096cc5d23e12976c7 (verified PR base and PR body) | 76 | 68 | 32 | 35 | 34 | 1 | 17 | 12 | 10 | Not recorded | [Draft #28](https://github.com/udarshcodes/codesentinel-benchmark/pull/28); validation passed, security review required, correct PR base |
 | 2 | benchmark-360 denial scenario | Not independently logged | ea41ab041b2ce01bbdce2f2096cc5d23e12976c7 (fixture; exact checkout SHA not logged) | 78 | 70 | 32 | 0 | 0 | 0 | 0 | 0 | 39 | Not recorded | No new PR; stopped before code generation; user confirmed explicit rejection; expected stop observed |
-| 3 | benchmark-360 repeat | — | — | — | — | — | — | — | — | — | — | — | — | pending |
+| 3a | benchmark-360 repeat scan 1 | ca8b2f6e2ed914f9f2c07871f137cccd457c7353 (current main; deployed SHA not independently logged) | ea41ab041b2ce01bbdce2f2096cc5d23e12976c7 (verified PR base and body) | 76 | 68 | 32 | 34 | 34 | 0 | 17 | 12 | 10 | Not recorded | [Draft #29](https://github.com/udarshcodes/codesentinel-benchmark/pull/29); validation passed; security review required |
+| 3b | benchmark-360 repeat scan 2 | — | — | — | — | — | — | — | — | — | — | — | — | pending |
+| 3c | benchmark-360 repeat scan 3 | — | — | — | — | — | — | — | — | — | — | — | — | pending |
 | 4 | clean-control | Not independently logged | 0244895a7c78007da2c224b565daf50efc87fdfb (current default fixture; checkout SHA not shown) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Not recorded | No PR required; expected no-change outcome |
 | 5 | static-advisory | Not independently logged | e3233e347b124f005b8e3fbec1b386b4b0c25317 (current default fixture; checkout SHA not shown) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Not recorded | 1 low-severity advisory; no PR required; expected no-change outcome |
 | 6 | main historical comparison | — | — | — | — | — | — | — | — | — | — | — | — | pending |
@@ -75,3 +77,9 @@ Read actual results before setting a conclusion. Record gaps, reproduction steps
 - UI observation: terminal review banner does not explicitly distinguish approval rejection from other stop reasons, and downstream stages remain labelled Waiting rather than Not Run. Treat as reporting ambiguity, not evidence of unauthorized execution. One low dependency advisory also reports an old timestamp-like commons-io version as latest; no automatic upgrade attempted. No new PR or patch was observed.
 
 - Follow-up: user explicitly confirmed clicking Reject when prompted. Mark the observed no-patch/no-PR denial scenario PASS (user-confirmed action plus dashboard and GitHub evidence); replay, expiry and authorization bypass scenarios remain separate and untested here.
+
+## Controlled repeat scan 1 (2026-12-28)
+
+- User dashboard/logs: 76 raw, 68 canonical (32 high/critical, 14 medium, 22 low), 8 grouped duplicates, no dismissed/uninvestigated; 32 automatic plans, 29 advisory, 7 blocking manual-plan, 1 deferred cycle and 2 batch fallback findings. 34/34 patch attempts applied, no rejected attempts, 17 files changed. 17 scan-cleared, 12 test/build-verified, 10 review findings, 60% heuristic confidence. Seven reported verification checks and four build commands passed; Python 26, root Node 14, nested Node 2, Rust 3 plus Go and Java successes. Same coverage limitations and residual review categories as run 1c.
+- [Draft #29](https://github.com/udarshcodes/codesentinel-benchmark/pull/29) targets benchmark-360 at ea41ab041b2ce01bbdce2f2096cc5d23e12976c7; head d53848c080288c1c72d25bfa1ac359399044c4db; 17 GitHub changed files, no test files. Correct draft treatment remains visible.
+- Compared GitHub patch text against draft #28: identical set of 17 changed paths; 14/17 per-file patch strings exactly identical. Three differ (`labcore/orders.py`, `packages/labels/labels.js`, `web/logic.js`). In particular, previous label normalization additionally stripped surrounding punctuation; scan 1 does not. Both pass supplied tests, but this behavioral difference outside explicitly demonstrated cases is a semantic reproducibility limitation. Do not claim identical code or complete correctness. Exact deployed SHA and elapsed wall-clock duration not independently recorded. Scan 2 and 3 pending; preserve seeded fixtures.
