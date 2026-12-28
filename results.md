@@ -273,3 +273,9 @@ Executed pass rate: 98/98 = 100%. These cumulative figures supersede the previou
 | Combined | 103 | 0 | 1 | 29 | 103/133 = 77.44% |
 
 Executed pass rate: 103/103 = 100%. The historical ledger is retained; this is the new cumulative checkpoint.
+
+## Merged PR #44 and durable replay follow-up
+
+PR #44's initial CI recorded 761 passed and 2 real Docker output-flood failures (96 subtests passed). The fixes disabled persistent container logs, preserved bounded attached capture, and enlarged the bounded cleanup window. [Corrected application checks 52337343346](https://github.com/udarshcodes/codesentinel/actions/runs/52337343346) passed all 763 backend tests and 96 subtests, with frontend CI also successful. PR #44 merged at 7a218af2fabc846c9ea0845a11abcc7f1740ff79. O37's broader daemon-outage regression has now been checked in CI; no new case credit because O37 was already counted.
+
+[PR #45](https://github.com/udarshcodes/codesentinel/pull/45) fixes replay cursor advancement, durable cross-process event delivery, obsolete terminal replay after publication retry, task-switch isolation and stale snapshot responses. Four local SQLite async-stream regressions and all 100 frontend tests passed; lint and build passed. Full backend integration CI, actual API restart and browser network simulation remain unverified. O31/O33/O34/O53 require their respective evidence; do not credit this pending PR yet. Cumulative result remains **103 PASS, 0 FAIL, 1 BLOCKED, 29 NOT_RUN (77.44% of 133 cases)**.
