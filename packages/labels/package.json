@@ -1,0 +1,10 @@
+{
+  "name": "benchmark-labels",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test labels.test.js",
+    "build": "node --check labels.js"
+  }
+}
