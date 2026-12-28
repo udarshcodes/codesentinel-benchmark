@@ -89,7 +89,7 @@ O14	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Groupe
 O15	NOT_RUN			
 O16	NOT_RUN			
 O17	NOT_RUN			
-O18	BLOCKED	2	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	User confirmed Reject; zero patches and no new PR observed. Decision audit record unavailable; terminal banner generic and downstream stages Waiting instead of Not Run. Safe-stop behavior demonstrated, full explicit terminal reporting not established.
+O18	BLOCKED	2/7	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	Post-#38 denial screenshot: explicit terminal denial, downstream Not Run, confidence N/A, zero attempts/files; GitHub latest PR still #32. Decision audit record and independent workspace diff remain missing.
 O19	NOT_RUN			
 O20	NOT_RUN			
 O21	NOT_RUN			
