@@ -245,3 +245,17 @@ No claim of complete operational coverage or vulnerability clearance. Remaining 
 - [CodeSentinel PR #43](https://github.com/udarshcodes/codesentinel/pull/43) fixes publication retry: existing endpoint set QUEUED, unclaimable by dispatcher, cleared PR URL, and reset checkpoint as if security had executed. New authorized reopening only for known preflight failure on exact full SHA; transactional terminal row lock, dispatchable status, old lease invalidation, one-shot checkpoint consumption prior to publication; ambiguous push errors or existing PR are not retried; same-task dashboard reconnects. Controlled API/SQLite tests for 401/cross-task capabilities, invalid input queue count, 429 queue count, concurrent retry and review preservation. Local frontend 98 tests, lint and production build passed; Python syntax and remote blob verification passed. [Application checks 52333584333](https://github.com/udarshcodes/codesentinel/actions/runs/52333584333) pending. Backend integration and staged remote publication remain pending; no benchmark fixture mutations.
 
 Current ledger: **98 PASS, 0 FAIL, 1 BLOCKED, 34 NOT_RUN** (98/133 = 73.68% demonstrated; 25/60 operational; 73/73 fixture/safety). Pending new PR43 regression cases get no advance credit. O48 remains blocked. No additional identical fixture scan required solely for operational API changes.
+
+## Operational evidence update — PR #43
+
+O11 and O16 are now PASS at controlled CI scope from [main application checks 52324311779](https://github.com/udarshcodes/codesentinel/actions/runs/52324311779). Evidence: bounded validation retry and exhaustion routing, real StateGraph iteration counter, and approval pause/persistence with no model invocation or source mutation before approval. No live provider fault injection is claimed.
+
+O47 remains NOT_RUN: [PR #43](https://github.com/udarshcodes/codesentinel/pull/43) addresses the incorrect retry dispatch state and unsafe publication replay. Integration CI and staged publication evidence remain necessary. O48 remains BLOCKED.
+
+| Scope | PASS | FAIL | BLOCKED | NOT_RUN | Demonstrated pass fraction |
+|---|---:|---:|---:|---:|---:|
+| Fixture/safety | 73 | 0 | 0 | 0 | 73/73 = 100% |
+| Operational | 25 | 0 | 1 | 34 | 25/60 = 41.67% |
+| Combined | 98 | 0 | 1 | 34 | 98/133 = 73.68% |
+
+Executed pass rate: 98/98 = 100%. These cumulative figures supersede the previous checkpoint; they do not claim full operational coverage.
