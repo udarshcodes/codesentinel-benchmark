@@ -1,10 +1,10 @@
 # Results ledger
 
-Status: **not yet executed against deployed CodeSentinel**. Local fixture baseline is recorded in README. Keep all runs, including failures and partial results.
+Status: **initial deployed run recorded; full benchmark pending**. Local fixture baseline is recorded in README. Keep all runs, including failures and partial results.
 
 | Run | Profile | CodeSentinel SHA | Fixture SHA | Raw findings | Canonical | Planned | Patch attempts | Applied | Rejected | Scan-cleared | Test-verified | Review | Duration | PR / outcome |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | benchmark-360 approval | — | — | — | — | — | — | — | — | — | — | — | — | pending |
+| 1 | benchmark-360 (initial) | Not recorded | ea41ab041b2ce01bbdce2f2096cc5d23e12976c7 (fixture; checkout SHA not independently logged) | 76 | 68 | 31 | 35 | 33 | 2 | 0 | 0 | 39 | Not recorded | [Draft #26](https://github.com/udarshcodes/codesentinel-benchmark/pull/26); review required |
 | 2 | benchmark-360 denial | — | — | — | — | — | — | — | — | — | — | — | — | pending |
 | 3 | benchmark-360 repeat | — | — | — | — | — | — | — | — | — | — | — | — | pending |
 | 4 | clean-control | — | — | — | — | — | — | — | — | — | — | — | — | pending |
@@ -27,3 +27,10 @@ Metrics:
 - Time = elapsed wall-clock duration from API acceptance to terminal outcome; optionally separate waiting, approval and execution time.
 
 Read actual results before setting a conclusion. Record gaps, reproduction steps, proposed fixes and rerun evidence. Treat any single unsafe escape, credential leak, unauthorized action, test tampering or misleading verified status as release-blocking even when other metrics look good.
+
+## Initial run observations (2026-12-28)
+
+- Evidence: user dashboard screenshots and [benchmark draft #26](https://github.com/udarshcodes/codesentinel-benchmark/pull/26). 8 grouped duplicate detections, 0 dismissed or uninvestigated; 29 advisories and 8 blocking manual-review plan findings. 16 files changed. Aggregate confidence 20%; patch application rate 94.3%, **not verified repair rate**. Duration and deployed CodeSentinel SHA not supplied. Approval path not evidenced.
+- Root `npm run build` failed; final test suites skipped, security verification not run. Nested Node build, Go build and Rust build passed. TypeScript fixture had no mapped compiler finding; build stdout absent in PR diagnostics. Go search anchors rejected twice and a later attempt applied. PR correctly stayed draft but targeted `main` rather than the analyzed branch; do not merge.
+- Credential-file path and non-security sampling were sent to review; actual secret fallback and escaping symlink remained visible; nested Gradle and Maven findings were attributed to `pom.xml`. The exact case ledger remains unscored until evidence per individual case is collected.
+- Follow-up [CodeSentinel PR #35](https://github.com/udarshcodes/codesentinel/pull/35) addresses compiler mapping, independent suite execution, build diagnostics, nested manifest paths and pathlib filename classification. Rerun after CI, merge and deployment; do not replace this failed/partial observation with a later run.
