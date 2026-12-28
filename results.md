@@ -130,3 +130,17 @@ Separate product observations: suspicious Maven version ordering and inconsisten
 ## Product hardening follow-up — pending verification
 
 [CodeSentinel PR #38](https://github.com/udarshcodes/codesentinel/pull/38), head dad6436551f4eec05417d50bd81d652fb8a7b2d7 on base d76f9d585cebd588a67147b80b95ba7af47e68fa, changes only eight application/test files. Conservative Maven comparisons decline ambiguous timestamp/qualifier versions and disclose the comparison gap; OSV checks remain independent. Terminal approval-denial state is explicitly rendered and unexecuted stages labelled Not Run; earlier evidence retained; retry publication hidden on denied state. Local checks: four Maven unit/mocked integration tests, eight existing repair-contract tests, 50 targeted frontend tests, frontend build and synthetic safe-reader outside file/directory symlink check passed. Docker and full backend pytest unavailable locally; GitHub Application checks run 52288358931 in progress at record time. No deployed rerun or score upgrade claimed. Further work: contextual RNG classification, shell behavior outside narrow echo contract, real sandbox isolation and resolver evidence, remaining operational cases. No fixture changes or benchmark draft merges.
+
+## PR #38 merged — post-merge CI evidence (2026-12-28)
+
+[PR #38](https://github.com/udarshcodes/codesentinel/pull/38) is merged into main at 4c670f319e6e312728a5ac9163452e679411a220. Pre-merge CI 52288358931 and [post-merge CI 52289003725](https://github.com/udarshcodes/codesentinel/actions/runs/52289003725) completed successfully. Backend: 704 passed and 56 subtests passed; frontend: 96 passed across 13 files, lint and production build passed. No skips reported. Actual deployment SHA and live reruns not independently verified.
+
+Twelve operational cases (O12, O13, O25, O35–O39, O41, O57–O59) now have passing CI/harness evidence; individual scope and qualifications are recorded in case-results.tsv. These include controlled/mocked failures, actual sandbox integration and synthetic credential isolation, not fault injection against production. No fixture case or deployment-dependent case has been upgraded solely on CI.
+
+| Scope | PASS | FAIL | BLOCKED | NOT_RUN | Coverage | Executed pass rate | Demonstrated pass fraction |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Fixture/safety | 68 | 1 | 4 | 0 | 69/73 = 94.52% | 68/69 = 98.55% | 68/73 = 93.15% |
+| Operational | 21 | 0 | 2 | 37 | 21/60 = 35.00% | 21/21 = 100% | 21/60 = 35.00% |
+| Combined | 89 | 1 | 6 | 37 | 90/133 = 67.67% | 89/90 = 98.89% | 89/133 = 66.92% |
+
+Next: verify deployed CodeSentinel SHA; use pinned benchmark-360 fixture ea41ab041b2ce01bbdce2f2096cc5d23e12976c7 for separate denial and approval runs. Capture approval audit evidence, terminal stage states, dependency comparison and OSV coverage, final verification and draft PR base. Do not merge generated benchmark drafts. P24 remains FAIL; P02, D03, D04, S02, O18 and O48 remain BLOCKED pending case-specific evidence. No claim of full security coverage or production readiness.
