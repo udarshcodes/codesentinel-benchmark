@@ -111,3 +111,18 @@ Read actual results before setting a conclusion. Record gaps, reproduction steps
 - Five review findings correspond to weak MD5, literal credential, deferred structural import cycle and two N+1 compatibility findings (three diagnostic sites). Five post-repair scan diagnostic sites exclude the separately deferred structural cycle. Security review correctly remains required. Coverage 3/3 concrete discovered dependency declarations checked by OSV; Semgrep baseline, no SonarQube, dynamic CSS limitations disclosed. Historical fixture has fewer seeded cases; not a detection regression or equivalent scope to benchmark-360.
 - Current CodeSentinel main d76f9d585cebd588a67147b80b95ba7af47e68fa is ahead of ca8b2f6 by documentation-only PR #37 (verified compare: README.md and PRODUCT.md only). Exact deployed SHA and elapsed time not independently recorded.
 - Across three controlled repeats and historical profile, 130/130 applied attempts, 26/26 reported verification checks; this combines profiles, not independent same-fixture reproducibility. Do not merge benchmark drafts. Remaining: case-level scoring, operational/staging tests, product fixes and affected regression reruns.
+
+
+## Initial evidence-backed case scoring (2026-12-28)
+
+[case-results.tsv](case-results.tsv) records 133 unique cases (73 fixture/safety and 60 operational). Primary expanded case evidence is scan 3 (draft #31), with specific earlier control/denial/rejection evidence cited per row. Scores represent observed contracts, not all-input correctness and not independent reproduction of all user-provided outputs. No missing evidence converted to PASS.
+
+| Scope | PASS | FAIL | BLOCKED | NOT_RUN | Coverage | Executed pass rate | Demonstrated pass fraction |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Fixture/safety | 68 | 1 | 4 | 0 | 69/73 = 94.52% | 68/69 = 98.55% | 68/73 = 93.15% |
+| Operational | 9 | 0 | 2 | 49 | 9/60 = 15.00% | 9/9 = 100% | 9/60 = 15.00% |
+| Combined | 77 | 1 | 6 | 49 | 78/133 = 58.65% | 77/78 = 98.72% | 77/133 = 57.89% |
+
+P24 FAIL: deterministic non-cryptographic sampling was correctly preserved, but still routed to blocking review rather than expected advisory/benign dismissal. P02 BLOCKED: shell finding clears, however scanner-only format_label now synthesizes a CompletedProcess instead of running a command; explicitly verify literal output/return contract before claiming semantic correctness. D03/D04 BLOCKED: manifest and lock versions align but missing install/resolver/lock consistency reports. S02 BLOCKED: escaping symlink flagged/skipped per UI; independent no-dereference trace required. O18 BLOCKED: explicit user-confirmed denial/no patch/no PR, but missing audit record and ambiguous terminal labels. O48 BLOCKED: post-fix correct PRs observed; prior incorrect bases remain in historical evidence; wider safety invariant needs staged validation.
+
+Separate product observations: suspicious Maven version ordering and inconsistent low-priority registry advisory coverage, generic denial terminal reason/Waiting tiles. Scope of missing operational cases includes API/auth, sandbox isolation, restart/replay, quotas, concurrency, publication failures/retries and interactive UI. Run controlled tests in staging or local harness; do not perform destructive fault-injection against production. Do not claim 100% benchmark success or production security on current evidence. 
