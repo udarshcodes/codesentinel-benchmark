@@ -3,7 +3,7 @@ interface ReportRow {
   label: string;
 }
 
-export function reportId(row: ReportRow): number {
+export function reportId(row: ReportRow): string {
   return row.label;
 }
 
