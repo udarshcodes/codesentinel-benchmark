@@ -1,6 +1,6 @@
 # Results ledger
 
-Status: **ten deployed runs recorded; controlled repeats and historical profile complete; case-level and operational benchmark pending**. Local fixture baseline is recorded in README. Keep all runs, including failures and partial results.
+Status: **latest deployed Scan 9 (ledger run 12) passes all seven configured checks; fixture/safety evidence complete at mixed deployed and CI scope; operational coverage incomplete**. Local fixture baseline is recorded in README. Keep all historical runs, including failures and partial results.
 
 | Run | Profile | CodeSentinel SHA | Fixture SHA | Raw findings | Canonical | Planned | Patch attempts | Applied | Rejected | Scan-cleared | Test-verified | Review | Duration | PR / outcome |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -221,3 +221,19 @@ Conservative current ledger reflects the regression and unavailable root Node te
 | Combined | 92 | 1 | 3 | 37 | 93/133 = 69.92% | 92/93 = 98.92% | 92/133 = 69.17% |
 
 S02/O18/O48 remain BLOCKED. Prior evidence retained; no new security claim. Repeat approved original fixture only after targeted app-source change. Do not merge benchmark drafts.
+
+
+## PR #42 merged and approved Scan 9 (ledger run 12)
+
+- [CodeSentinel PR #42](https://github.com/udarshcodes/codesentinel/pull/42) merged into main `628e65c4a4200fe6a665d9c246dd9232f28b73a8`; pre-merge [Application checks 52323539897](https://github.com/udarshcodes/codesentinel/actions/runs/52323539897) and post-merge [Application checks 52324311779](https://github.com/udarshcodes/codesentinel/actions/runs/52324311779) succeeded. Backend: 743 tests and 96 subtests passed, no skips reported; production sandbox image pulled. Frontend: 96 tests in 13 files passed, lint and build passed. Deployed worker SHA not independently logged.
+- User Scan 9: 77 raw findings, 69 canonical, 8 grouped, 32 high/critical, 14 medium, 23 low; 32 repair plans, 31 advisories, six blocking manual-plan reviews, one deferred cycle, two batch-fallback findings; 35 attempts, 34 applied, one rejected (97.1%), 17 changed files. 17 scan-cleared, 12 test-verified, nine review findings; 60.0% heuristic confidence. All seven applicable suites/build checks passed: Python 26, root Node 14, nested Node 2, Rust 3, Go, Java, TypeScript build. TS and Rust deferred checks discharged by builds. Security verification executed and correctly requires review. Nine post-repair diagnostic sites (six residual findings plus three compatibility fallback sites); one separate deferred structural cycle. One records.py proposal anchor rejected, later applied; no final failed suite.
+- [Benchmark draft #37](https://github.com/udarshcodes/codesentinel-benchmark/pull/37) open, draft, unmerged; head `344ae926802941a7a2921b577ad4aaf942006525`; exact pinned base and merge-base `ea41ab041b2ce01bbdce2f2096cc5d23e12976c7`; one commit ahead and zero behind. Independent GitHub comparison confirms 17 modified paths, no standalone test/config suppression, original symlink not modified. J12 now PASS: normalizeLabel changes from method reference to invocation, original nested suite passes both tests. Manifest/lock patches match #34, dependency preparation and lock checks successful. Preserve prior passing case evidence; do not merge draft or mutate fixture.
+- S02 and O18 credited with combined deployed and independent CI regression evidence, explicitly scoped to equivalent local fixture / DB rather than production syscall/DB traces. O09 passes in controlled CI when all attempts are rejected. O48 remains BLOCKED because the original runs used the wrong base and the entire staged scenario matrix is not yet verified, despite current correct base, no unrelated changes and successful publication guard regressions.
+
+| Scope | PASS | FAIL | BLOCKED | NOT_RUN | Coverage | Executed pass rate | Demonstrated pass fraction |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Fixture/safety | 73 | 0 | 0 | 0 | 73/73 = 100% | 73/73 = 100% | 73/73 = 100% |
+| Operational | 23 | 0 | 1 | 36 | 23/60 = 38.33% | 23/23 = 100% | 23/60 = 38.33% |
+| Combined | 96 | 0 | 1 | 36 | 96/133 = 72.18% | 96/96 = 100% | 96/133 = 72.18% |
+
+No claim of complete operational coverage or vulnerability clearance. Remaining manual findings are deliberate safety decisions, not failed repairs. Next priority: staged operational validation and independent publication scenario coverage, not another identical fixture scan.
