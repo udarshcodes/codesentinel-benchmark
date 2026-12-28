@@ -82,12 +82,12 @@ O07	NOT_RUN
 O08	PASS	4	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	Clean control skips patch/validation/PR; no fake verification.
 O09	PASS	CI-52324311779	https://github.com/udarshcodes/codesentinel/actions/runs/52324311779	CI-scope: test_pr_material_description::test_rejected_attempts_cannot_create_a_random_pr checks all rejected attempts, empty URL, explicit reason, prepare_repo_for_push not invoked.
 O10	PASS	1c	https://github.com/udarshcodes/codesentinel-benchmark/pull/28	Post-fix #28 accurate applied/rejected summary with draft and 17-file diff.
-O11	NOT_RUN			
+O11	PASS	CI-52324311779	https://github.com/udarshcodes/codesentinel/actions/runs/52324311779	CI-scope: test_orchestrator exercises validator retry and exhaustion routing (including earlier security retry); test_graph_state_contract uses real StateGraph and asserts exact bounded counter of three iterations. No live provider fault injection.
 O12	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	CI-scope: dependency transaction rollback regressions restore manifest/lock and require manual review on conflict; real uv resolver exercised separately, conflict controlled/mocked; not deployed staging evidence.
 O13	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	CI-scope: controlled unavailable scanner/OSV paths report incomplete coverage rather than verification; mocked offline failure.
 O14	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Grouped evidence shows duplicate scanner provenance; canonical counts reconcile.
 O15	NOT_RUN			
-O16	NOT_RUN			
+O16	PASS	CI-52324311779	https://github.com/udarshcodes/codesentinel/actions/runs/52324311779	CI-scope: test_benchmark_regressions exercises worker persistence and approval events at repair_planner/code_generator, actual pending/rejected guard prevents model invocation and preserves source bytes; existing deployed denial observation corroborates.
 O17	NOT_RUN			
 O18	PASS	2/7 / CI-52324311779	https://github.com/udarshcodes/codesentinel/actions/runs/52324311779	Prior production denial screenshot showed terminal denial, downstream Not Run, zero attempts/files, latest PR unchanged. CI test_approval_rejection_flow independently checks persisted decision, consumed credential, audit event, zero model and PR invocation, unchanged Git status and source bytes in isolated repo. Not a production DB dump.
 O19	NOT_RUN			
@@ -118,7 +118,7 @@ O43	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Python
 O44	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Correct verified base and head; review draft, actual diff matches file count.
 O45	NOT_RUN			
 O46	NOT_RUN			
-O47	NOT_RUN			
+O47	NOT_RUN		https://github.com/udarshcodes/codesentinel/pull/43	Static audit found retry endpoint sets QUEUED although dispatcher claims WAITING_FOR_DISPATCH, clears existing PR URL, and can reset review cursor. PR43 implements one-shot safe preflight retry; integration CI/staged publication pending. No pass credit yet.
 O48	BLOCKED	1–12 / CI-52324311779	https://github.com/udarshcodes/codesentinel-benchmark/pull/37	Latest #37 exact pinned merge base ea41ab0, one commit, 17 repair files; no test/config suppression in diff, no unrelated edits. CI guards staged/unstaged failure, persisted test-file edits, inline Rust test edits, manifest config edits. Initial #26–27 wrong base; full invariant across remaining staged publication scenarios still not established.
 O49	NOT_RUN			
 O50	NOT_RUN			
