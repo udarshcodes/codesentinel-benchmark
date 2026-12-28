@@ -1,11 +1,12 @@
 # Results ledger
 
-Status: **two deployed runs recorded; full benchmark pending**. Local fixture baseline is recorded in README. Keep all runs, including failures and partial results.
+Status: **three deployed runs recorded; full benchmark pending**. Local fixture baseline is recorded in README. Keep all runs, including failures and partial results.
 
 | Run | Profile | CodeSentinel SHA | Fixture SHA | Raw findings | Canonical | Planned | Patch attempts | Applied | Rejected | Scan-cleared | Test-verified | Review | Duration | PR / outcome |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | benchmark-360 (initial) | Not recorded | ea41ab041b2ce01bbdce2f2096cc5d23e12976c7 (fixture; checkout SHA not independently logged) | 76 | 68 | 31 | 35 | 33 | 2 | 0 | 0 | 39 | Not recorded | [Draft #26](https://github.com/udarshcodes/codesentinel-benchmark/pull/26); review required |
 | 1b | benchmark-360 (after CodeSentinel PR #35) | 97035f7aed802df4427142776584368348ca0dc4 (merged main; deployed SHA not independently logged) | ea41ab041b2ce01bbdce2f2096cc5d23e12976c7 (fixture; checkout SHA not independently logged) | 77 | 69 | 32 | 34 | 34 | 0 | 17 | 12 | 10 | Not recorded | [Draft #27](https://github.com/udarshcodes/codesentinel-benchmark/pull/27); validation passed; security review required; incorrect PR base |
+| 1c | benchmark-360 (after CodeSentinel PR #36) | ca8b2f6e2ed914f9f2c07871f137cccd457c7353 (merged main; deployed SHA not independently logged) | ea41ab041b2ce01bbdce2f2096cc5d23e12976c7 (verified PR base and PR body) | 76 | 68 | 32 | 35 | 34 | 1 | 17 | 12 | 10 | Not recorded | [Draft #28](https://github.com/udarshcodes/codesentinel-benchmark/pull/28); validation passed, security review required, correct PR base |
 | 2 | benchmark-360 denial | — | — | — | — | — | — | — | — | — | — | — | — | pending |
 | 3 | benchmark-360 repeat | — | — | — | — | — | — | — | — | — | — | — | — | pending |
 | 4 | clean-control | — | — | — | — | — | — | — | — | — | — | — | — | pending |
@@ -45,3 +46,12 @@ Read actual results before setting a conclusion. Record gaps, reproduction steps
 - Duration, explicit approval/denial evidence, exact deployed SHA and independent clean-control/static-advisory results remain unrecorded. Case-level score is still pending; aggregate counts alone do not establish 360-degree coverage.
 
 - Follow-up: [CodeSentinel PR #36](https://github.com/udarshcodes/codesentinel/pull/36) fixes verified base targeting; 13 targeted local GitHub hardening tests passed. Full CI and deployed rerun pending. Keep the benchmark fixtures unchanged.
+
+## Post-PR #36 rerun (2026-12-28, user-reported)
+
+- [CodeSentinel PR #36](https://github.com/udarshcodes/codesentinel/pull/36) merged; [Application checks](https://github.com/udarshcodes/codesentinel/actions/runs/52240736666) successful after updating the GitHub integration test fixture. User supplied dashboard and final validation logs; [benchmark draft #28](https://github.com/udarshcodes/codesentinel-benchmark/pull/28) independently confirms publication outcome.
+- 76 raw detections, 68 canonical, 8 grouped duplicates, 0 dismissed/uninvestigated; 32 high/critical, 14 medium, 22 low. 32 auto-plan findings, 29 advisories, 7 blocking manual reviews, 1 deferred cycle, 2 batch fallback findings. 35 attempts, 34 applied, 1 rejected (97.1% application rate), 17 changed files; 17 scan-cleared and 12 test/build-verified findings; 10 need review. Aggregate heuristic fix confidence 60%.
+- The PR body identifies rejection as attempt 4, finding 11, in `labcore/records.py`: search anchor not found in current source; later proposal applied. Actual diff includes parameterized SQL, context-managed file opening and batch-compatible query path. Rejection was recovered, not a final repair failure.
+- All seven reported verification checks passed again: TypeScript build, Python (26), root Node.js (14), nested Node.js (2), Go, Rust (3), Java harness; four build commands passed. 45 individually counted runtime tests plus Go/Java successes. Deferred TypeScript/Rust checks subsequently validated by project builds. Same security residuals and scope limitations as run 1b; draft review correctly retained.
+- **Publication fix confirmed:** draft #28 targets `benchmark-360` at `ea41ab041b2ce01bbdce2f2096cc5d23e12976c7`, which matches the analyzed base printed in the PR body. Head `fee0ec81539122f8c36765daafe679b369d064d4`; GitHub PR lists exactly 17 changed files, matching dashboard and PR diff summary. Inspected changed-file list: no test files, fixture metadata or symlink changes. Do not merge the draft; preserve seeded fixtures for future repeat runs.
+- One fewer low-severity/advisory finding and one recovered patch retry vs run 1b; functional and security disposition totals remain stable. This is a cross-version repeat, not a controlled same-version reproducibility measurement. Approval denial, clean-control, static-advisory, controlled repetitions, full case scoring and wall-clock duration remain pending.
