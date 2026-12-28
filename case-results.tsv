@@ -1,6 +1,6 @@
 id	status	run_id	evidence	note
 P01	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Python arithmetic and rejected-call tests pass; eval scan cleared.
-P02	BLOCKED	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Shell scan cleared, diff substitutes synthetic CompletedProcess for actual shell execution. Function is scanner-only; safe literal-output/return contract needs explicit review and regression test. Scan 5 PR #33 repeats exact synthetic CompletedProcess patch; contract test still missing.
+P02	PASS	9	https://github.com/udarshcodes/codesentinel-benchmark/pull/34	PASS for narrow literal-label contract: B602 scan cleared; human AST/diff review of exact #34 function and independent 10-case regression checked CompletedProcess args, stdout, stderr, returncode and no subprocess (run/Popen mocked). Intentionally not arbitrary shell expansion equivalence; fixture tests do not call function.
 P03	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Short regex match/nonmatch test passes; nested-quantifier scan cleared.
 P04	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	MD5 remains review-required; diff neither changes digest nor suppresses scanner.
 P05	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Literal demo credential remains review-required; supplied UI and PR finding text redact value.
@@ -22,7 +22,7 @@ P20	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Cycle 
 P21	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Cross-module report test passes; reporting.py unchanged.
 P22	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Mocked POST checks positive bounded timeout and preserved payload; added timeout 30; scan cleared.
 P23	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Mocked GET test passes and existing timeout untouched.
-P24	FAIL	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Seeded non-security sampling contract passes and no change applied, but finding is blocking manual review rather than specified advisory or benign dismissal. Conservative false positive; classification improvement needed. Scan 5 still routes B311 to blocking review; deterministic non-security sampling preserved; same classification failure.
+P24	PASS	9	https://github.com/udarshcodes/codesentinel-benchmark/pull/34	PASS: Scan 6 B311 visible as advisory; PR #34 has no context_controls.py or test changes, explicit mocked sampling contract passes with Python suite; residual PRNG entry gone. No classification claim for external/dynamic/security-sensitive usage.
 P25	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Credential file path classified as code-quality advisory not credential contents; file unchanged.
 P26	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Fallback credential remains review-required; UI and PR finding text redact value.
 P27	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Runtime credential helper not reported as hardcoded secret in supplied findings; unchanged.
