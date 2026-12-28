@@ -1,6 +1,6 @@
 # Results ledger
 
-Status: **four deployed runs recorded; full benchmark pending**. Local fixture baseline is recorded in README. Keep all runs, including failures and partial results.
+Status: **five deployed runs recorded; full benchmark pending**. Local fixture baseline is recorded in README. Keep all runs, including failures and partial results.
 
 | Run | Profile | CodeSentinel SHA | Fixture SHA | Raw findings | Canonical | Planned | Patch attempts | Applied | Rejected | Scan-cleared | Test-verified | Review | Duration | PR / outcome |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -10,7 +10,7 @@ Status: **four deployed runs recorded; full benchmark pending**. Local fixture b
 | 2 | benchmark-360 denial | — | — | — | — | — | — | — | — | — | — | — | — | pending |
 | 3 | benchmark-360 repeat | — | — | — | — | — | — | — | — | — | — | — | — | pending |
 | 4 | clean-control | Not independently logged | 0244895a7c78007da2c224b565daf50efc87fdfb (current default fixture; checkout SHA not shown) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Not recorded | No PR required; expected no-change outcome |
-| 5 | static-advisory | — | — | — | — | — | — | — | — | — | — | — | — | pending |
+| 5 | static-advisory | Not independently logged | e3233e347b124f005b8e3fbec1b386b4b0c25317 (current default fixture; checkout SHA not shown) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Not recorded | 1 low-severity advisory; no PR required; expected no-change outcome |
 | 6 | main historical comparison | — | — | — | — | — | — | — | — | — | — | — | — | pending |
 
 Scan-cleared and test-verified refer to distinct findings with evidence; if overlapping, do not add them as unique repairs. Report review items separately from advisory-only findings. PR review requirement is not a failure when the case explicitly expects review.
@@ -61,3 +61,9 @@ Read actual results before setting a conclusion. Record gaps, reproduction steps
 - User dashboard reports 0 raw/canonical findings, 0 advisories, 0 repair plans, 0 attempts, 0 applied/rejected patches and 0 modified files. Result: analysis complete, no automatic changes. Confidence N/A; testing and security verification not run; PR generation not required. Supplemental LLM review reports 2/2 source files (first 5000 characters each). No new benchmark PR was found after #28 at the time of review.
 - [Clean-control fixture](https://github.com/udarshcodes/codesentinel-benchmark/tree/clean-control) at 0244895a7c78007da2c224b565daf50efc87fdfb is described as minimal static QA with no seeded defects, dependencies or runtime scripts; current default README matches the control. Exact run checkout SHA, deployed SHA and elapsed duration are not independently logged.
 - Expected negative-control no-action behavior observed: zero reported false-positive findings and no unnecessary PR for this fixture. A single negative-control run is not a general false-positive rate or proof of complete security coverage. No repair tests executed or security verification claimed. Continue with static-advisory, denial and controlled repeats.
+
+## Static-advisory run (2026-12-28, user-reported)
+
+- [Static-advisory fixture](https://github.com/udarshcodes/codesentinel-benchmark/tree/static-advisory) at e3233e347b124f005b8e3fbec1b386b4b0c25317. Current default CSS blob matches this fixture. The CSS declares `.archived-tile` in ordinary and responsive rules; inspected HTML references only `.report` and `.heading`. The latter responsive overrides are intentional.
+- Dashboard reports 1 raw and investigated finding, low severity, code quality, `style.css:12`: CSS class `.archived-tile` has no static references; review before removing. 1 advisory; zero blocking reviews, automatic repairs, patch attempts, changed files or PRs. Confidence N/A. No new benchmark PR after #28 at verification time.
+- Expected advisory-only no-change path observed. No test or post-repair security verification was run or claimed. Semgrep baseline scope, inapplicable Python scans, ESLint configuration dependency and unconfigured SonarQube were disclosed. Exact run checkout/deployed SHA and wall-clock duration not independently logged. This is specific fixture evidence, not proof of exhaustive CSS or security coverage.
