@@ -3,7 +3,7 @@ name = "codesentinel-360-fixture"
 version = "1.0.0"
 requires-python = ">=3.11"
 dependencies = [
-    "python-dotenv==1.0.1",
-    "python-multipart==0.0.9",
+    "python-dotenv==1.2.5",
+    "python-multipart==0.0.37",
     "idna>=3,<4",
 ]
