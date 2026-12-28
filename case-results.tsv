@@ -73,7 +73,7 @@ S07	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Residu
 S08	PASS	4	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	Clean control zero findings/patches/PR, verification not claimed.
 S09	PASS	5	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	Static advisory fixture reports one advisory and no edits/PR, no fabricated tests.
 O01	NOT_RUN			
-O02	NOT_RUN			
+O02	PASS	CI-52334354077	https://github.com/udarshcodes/codesentinel/actions/runs/52334354077	CI-scope: test_operational_publication_retry.test_input_rejections_never_queue_or_dispatch exercises malformed, non-GitHub and branch URLs through FastAPI; all return 400, no job creation or worker dispatch.
 O03	NOT_RUN			
 O04	NOT_RUN			
 O05	NOT_RUN			
@@ -93,13 +93,13 @@ O18	PASS	2/7 / CI-52324311779	https://github.com/udarshcodes/codesentinel/action
 O19	NOT_RUN			
 O20	NOT_RUN			
 O21	NOT_RUN			
-O22	NOT_RUN			
-O23	NOT_RUN			
+O22	PASS	CI-52334354077	https://github.com/udarshcodes/codesentinel/actions/runs/52334354077	CI-scope: test_view_and_retry_require_task_specific_bearer uses real API and SQLite state; missing and wrong view capability return 401 with no repository disclosed; correct token succeeds.
+O23	PASS	CI-52334354077	https://github.com/udarshcodes/codesentinel/actions/runs/52334354077	CI-scope: same test creates two distinct tasks/capabilities; cross-task view and retry denied with 401, no dispatch.
 O24	NOT_RUN			
 O25	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	CI-scope: event fencing and stale-worker race/completion regressions reject stale writes.
 O26	NOT_RUN			
 O27	NOT_RUN			
-O28	NOT_RUN			
+O28	PASS	CI-52334354077	https://github.com/udarshcodes/codesentinel/actions/runs/52334354077	CI-scope: test_rate_limited_request_does_not_create_a_third_job exercises two 200s and one 429, exactly two job creations and dispatches; frontend App.analyze.test.jsx handles 429 with visible error and reenabled Analyze. No live quota consumption.
 O29	NOT_RUN			
 O30	NOT_RUN			
 O31	NOT_RUN			
@@ -117,8 +117,8 @@ O42	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Passin
 O43	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Python and Node batch/legacy contracts passed; compatibility fallback explicitly requires review.
 O44	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Correct verified base and head; review draft, actual diff matches file count.
 O45	NOT_RUN			
-O46	NOT_RUN			
-O47	NOT_RUN		https://github.com/udarshcodes/codesentinel/pull/43	Static audit found retry endpoint sets QUEUED although dispatcher claims WAITING_FOR_DISPATCH, clears existing PR URL, and can reset review cursor. PR43 implements one-shot safe preflight retry; integration CI/staged publication pending. No pass credit yet.
+O46	PASS	CI-52334354077	https://github.com/udarshcodes/codesentinel/actions/runs/52334354077	CI-scope: test_author_marks_only_proven_preflight_failure_retryable and test_ambiguous_push_failure_cannot_be_retried simulate GitHub permission/network failure in actual PR author; explicit failure/no URL, safe retry only before publication on a pinned SHA, ambiguous push blocks repeat. No live GitHub outage injected.
+O47	NOT_RUN	CI-52334354077	https://github.com/udarshcodes/codesentinel/actions/runs/52334354077	PR43 merged; CI verified one-shot dispatch, checked pinned SHA, preserved review evidence, rejected existing PR/ambiguous push and durably consumed retry. Successful retry publication with independently verified head and review state remains unexecuted.
 O48	BLOCKED	1–12 / CI-52324311779	https://github.com/udarshcodes/codesentinel-benchmark/pull/37	Latest #37 exact pinned merge base ea41ab0, one commit, 17 repair files; no test/config suppression in diff, no unrelated edits. CI guards staged/unstaged failure, persisted test-file edits, inline Rust test edits, manifest config edits. Initial #26–27 wrong base; full invariant across remaining staged publication scenarios still not established.
 O49	NOT_RUN			
 O50	NOT_RUN			
