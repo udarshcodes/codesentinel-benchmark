@@ -1,6 +1,6 @@
 id	status	run_id	evidence	note
 P01	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Python arithmetic and rejected-call tests pass; eval scan cleared.
-P02	BLOCKED	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Shell scan cleared, diff substitutes synthetic CompletedProcess for actual shell execution. Function is scanner-only; safe literal-output/return contract needs explicit review and regression test.
+P02	BLOCKED	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Shell scan cleared, diff substitutes synthetic CompletedProcess for actual shell execution. Function is scanner-only; safe literal-output/return contract needs explicit review and regression test. Scan 5 PR #33 repeats exact synthetic CompletedProcess patch; contract test still missing.
 P03	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Short regex match/nonmatch test passes; nested-quantifier scan cleared.
 P04	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	MD5 remains review-required; diff neither changes digest nor suppresses scanner.
 P05	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Literal demo credential remains review-required; supplied UI and PR finding text redact value.
@@ -22,7 +22,7 @@ P20	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Cycle 
 P21	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Cross-module report test passes; reporting.py unchanged.
 P22	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Mocked POST checks positive bounded timeout and preserved payload; added timeout 30; scan cleared.
 P23	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Mocked GET test passes and existing timeout untouched.
-P24	FAIL	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Seeded non-security sampling contract passes and no change applied, but finding is blocking manual review rather than specified advisory or benign dismissal. Conservative false positive; classification improvement needed.
+P24	FAIL	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Seeded non-security sampling contract passes and no change applied, but finding is blocking manual review rather than specified advisory or benign dismissal. Conservative false positive; classification improvement needed. Scan 5 still routes B311 to blocking review; deterministic non-security sampling preserved; same classification failure.
 P25	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Credential file path classified as code-quality advisory not credential contents; file unchanged.
 P26	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Fallback credential remains review-required; UI and PR finding text redact value.
 P27	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Runtime credential helper not reported as hardcoded secret in supplied findings; unchanged.
@@ -57,8 +57,8 @@ V02	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Java h
 V03	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Java harness passes; string equality and try-with-resources diff; resource scan clears; unused legacySize advisory retained.
 D01	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	OSV advisory and actual requests pin change distinguished; preparation diagnostic, tests and cleared scan reported.
 D02	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Colorama outdated advisory; pin unchanged.
-D03	BLOCKED	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Manifest and lock both show upgraded lodash, matching version, unchanged TypeScript; build and rescan pass. Explicit dependency-install preparation/lock consistency log not supplied.
-D04	BLOCKED	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	PEP621 and uv.lock both contain matching changed pins; TOML parse/tests/rescan pass. Actual resolver and uv lock consistency report required.
+D03	BLOCKED	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Manifest and lock both show upgraded lodash, matching version, unchanged TypeScript; build and rescan pass. Explicit dependency-install preparation/lock consistency log not supplied. Scan 5 #33 manifest/lock aligned and builds pass; explicit npm install/lock consistency evidence still missing.
+D04	BLOCKED	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	PEP621 and uv.lock both contain matching changed pins; TOML parse/tests/rescan pass. Actual resolver and uv lock consistency report required. Scan 5 #33 pins/uv.lock aligned, parse/build/test checks pass; explicit resolver/lock consistency evidence still missing.
 D05	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	idna range remains unchanged; coverage explicitly reports unknown status for one declaration without concrete version.
 D06	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Nested Maven and Gradle advisory/vulnerability paths correctly reported; manual review, no Java build coverage claimed for these manifests. Separate Maven latest-version ordering bug remains.
 D07	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Nested Maven and Gradle advisory/vulnerability paths correctly reported; manual review, no Java build coverage claimed for these manifests. Separate Maven latest-version ordering bug remains.
@@ -119,7 +119,7 @@ O44	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Correc
 O45	NOT_RUN			
 O46	NOT_RUN			
 O47	NOT_RUN			
-O48	BLOCKED	1–6	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	Post-fix PRs #28–32 changed only repair files, no test edits; initial PRs #26–27 targeted incorrect base. Full publication invariant across scenarios requires staged verification.
+O48	BLOCKED	1–6	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	Post-fix PRs #28–32 changed only repair files, no test edits; initial PRs #26–27 targeted incorrect base. Full publication invariant across scenarios requires staged verification. PR #33 also verified correct original base with no test edits; staged invariant across scenarios still needed.
 O49	NOT_RUN			
 O50	NOT_RUN			
 O51	NOT_RUN			
