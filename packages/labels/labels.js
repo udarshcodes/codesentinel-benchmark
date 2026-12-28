@@ -1,5 +1,5 @@
 export function normalizeLabel(label) {
-  return label.trim;
+  return label.replace(/[^A-Za-z0-9 ]/g, '').trim().replace(/\s+/g, ' ');
 }
 
 export function formatCode(code) {
