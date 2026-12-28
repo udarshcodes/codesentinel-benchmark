@@ -1,5 +1,5 @@
 export function normalizeLabel(label) {
-  return label.trim;
+  return label.trim();
 }
 
 export function formatCode(code) {
