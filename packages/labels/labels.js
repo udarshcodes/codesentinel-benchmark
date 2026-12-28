@@ -1,5 +1,5 @@
 export function normalizeLabel(label) {
-  return label.trim;
+  return label.trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
 export function formatCode(code) {
