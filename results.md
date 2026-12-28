@@ -259,3 +259,17 @@ O47 remains NOT_RUN: [PR #43](https://github.com/udarshcodes/codesentinel/pull/4
 | Combined | 98 | 0 | 1 | 34 | 98/133 = 73.68% |
 
 Executed pass rate: 98/98 = 100%. These cumulative figures supersede the previous checkpoint; they do not claim full operational coverage.
+
+## Merged PR #43 and sandbox lifecycle follow-up
+
+[Post-merge application checks 52334354077](https://github.com/udarshcodes/codesentinel/actions/runs/52334354077) on main 9a3a9f881630c25e1a2bbca3273c7d08719f4616: 759 backend tests and 96 subtests passed; 98 frontend tests in 13 files passed, lint and production build successful. Verified test source hashes. Five additional cases PASS at controlled CI scope: O02 input rejection without dispatch, O22 missing/wrong view capability, O23 cross-task capability, O28 rate limiting with exact queue counts and useful frontend feedback, O46 explicitly reported GitHub permission/ambiguous publication failure and safe preflight retry only. O47 retains NOT_RUN because successful retry publication has not been independently verified; O48 remains BLOCKED. These are not live staging or browser-matrix results.
+
+[PR #44](https://github.com/udarshcodes/codesentinel/pull/44) closes an identified sandbox cleanup gap: unbounded Docker removal and false SUCCESS when cleanup is unconfirmed. Four controlled CLI/pipe lifecycle tests passed locally; actual Docker CI pending. The previously passed O37 timeout/resource-cap harness is scoped to observed timeout/cleanup tests, not all daemon outage cases; no new pass credit until CI. Unconfirmed cleanup remains ERROR; no guarantee that an unreachable daemon actually removed the container.
+
+| Scope | PASS | FAIL | BLOCKED | NOT_RUN | Demonstrated pass fraction |
+|---|---:|---:|---:|---:|---:|
+| Fixture/safety | 73 | 0 | 0 | 0 | 73/73 = 100% |
+| Operational | 30 | 0 | 1 | 29 | 30/60 = 50% |
+| Combined | 103 | 0 | 1 | 29 | 103/133 = 77.44% |
+
+Executed pass rate: 103/103 = 100%. The historical ledger is retained; this is the new cumulative checkpoint.
