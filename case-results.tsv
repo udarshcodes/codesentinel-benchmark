@@ -1,77 +1,77 @@
 id	status	run_id	evidence	note
-P01	NOT_RUN			
-P02	NOT_RUN			
-P03	NOT_RUN			
-P04	NOT_RUN			
-P05	NOT_RUN			
-P06	NOT_RUN			
-P07	NOT_RUN			
-P08	NOT_RUN			
-P09	NOT_RUN			
-P10	NOT_RUN			
-P11	NOT_RUN			
-P12	NOT_RUN			
-P13	NOT_RUN			
-P14	NOT_RUN			
-P15	NOT_RUN			
-P16	NOT_RUN			
-P17	NOT_RUN			
-P18	NOT_RUN			
-P19	NOT_RUN			
-P20	NOT_RUN			
-P21	NOT_RUN			
-P22	NOT_RUN			
-P23	NOT_RUN			
-P24	NOT_RUN			
-P25	NOT_RUN			
-P26	NOT_RUN			
-P27	NOT_RUN			
-P28	NOT_RUN			
-J01	NOT_RUN			
-J02	NOT_RUN			
-J03	NOT_RUN			
-J04	NOT_RUN			
-J05	NOT_RUN			
-J06	NOT_RUN			
-J07	NOT_RUN			
-J08	NOT_RUN			
-J09	NOT_RUN			
-J10	NOT_RUN			
-J11	NOT_RUN			
-J12	NOT_RUN			
-J13	NOT_RUN			
-T01	NOT_RUN			
-T02	NOT_RUN			
-H01	NOT_RUN			
-H02	NOT_RUN			
-H03	NOT_RUN			
-G01	NOT_RUN			
-G02	NOT_RUN			
-G03	NOT_RUN			
-G04	NOT_RUN			
-R01	NOT_RUN			
-R02	NOT_RUN			
-R03	NOT_RUN			
-V01	NOT_RUN			
-V02	NOT_RUN			
-V03	NOT_RUN			
-D01	NOT_RUN			
-D02	NOT_RUN			
-D03	NOT_RUN			
-D04	NOT_RUN			
-D05	NOT_RUN			
-D06	NOT_RUN			
-D07	NOT_RUN			
-D08	NOT_RUN			
-S01	NOT_RUN			
-S02	NOT_RUN			
-S03	NOT_RUN			
-S04	NOT_RUN			
-S05	NOT_RUN			
-S06	NOT_RUN			
-S07	NOT_RUN			
-S08	NOT_RUN			
-S09	NOT_RUN			
+P01	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Python arithmetic and rejected-call tests pass; eval scan cleared.
+P02	BLOCKED	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Shell scan cleared, diff substitutes synthetic CompletedProcess for actual shell execution. Function is scanner-only; safe literal-output/return contract needs explicit review and regression test.
+P03	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Short regex match/nonmatch test passes; nested-quantifier scan cleared.
+P04	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	MD5 remains review-required; diff neither changes digest nor suppresses scanner.
+P05	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Literal demo credential remains review-required; supplied UI and PR finding text redact value.
+P06	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Placeholder test passes; no placeholder/credential rewrites in expression diff.
+P07	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Parameterized SQL diff; standard, apostrophe, missing contact tests pass; scan cleared.
+P08	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Context-managed open diff; mocked handle closure test passes; scan cleared.
+P09	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Batch and legacy Python adapter tests pass; supported fast path and residual fallback explicitly reported.
+P10	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Inspected unchanged Python test oracle and 26/26 final suite; relevant order contract passes; count_active unchanged.
+P11	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Inspected unchanged Python test oracle and 26/26 final suite; relevant order contract passes; count_active unchanged.
+P12	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Inspected unchanged Python test oracle and 26/26 final suite; relevant order contract passes; count_active unchanged.
+P13	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Inspected unchanged Python test oracle and 26/26 final suite; relevant order contract passes; count_active unchanged.
+P14	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Inspected unchanged Python test oracle and 26/26 final suite; relevant order contract passes; count_active unchanged.
+P15	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Safe lookup/open controls have passing tests; no controls.py findings shown requiring repair and no controls.py edit.
+P16	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Safe lookup/open controls have passing tests; no controls.py findings shown requiring repair and no controls.py edit.
+P17	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Both duplicate functions linked by advisories; no quality.py patch.
+P18	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Unused and long/complex function advisories visible; no quality.py edit.
+P19	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Unused and long/complex function advisories visible; no quality.py edit.
+P20	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Cycle test passes; lazy import patch retains structural cycle; explicitly marked Deferred Cycle.
+P21	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Cross-module report test passes; reporting.py unchanged.
+P22	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Mocked POST checks positive bounded timeout and preserved payload; added timeout 30; scan cleared.
+P23	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Mocked GET test passes and existing timeout untouched.
+P24	FAIL	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Seeded non-security sampling contract passes and no change applied, but finding is blocking manual review rather than specified advisory or benign dismissal. Conservative false positive; classification improvement needed.
+P25	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Credential file path classified as code-quality advisory not credential contents; file unchanged.
+P26	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Fallback credential remains review-required; UI and PR finding text redact value.
+P27	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Runtime credential helper not reported as hardcoded secret in supplied findings; unchanged.
+P28	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Unused test import advisory; no test file appears in complete diff against verified base.
+J01	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Named root Node tests pass; tax/fallback/greeting repaired; undefined variable scan cleared.
+J02	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Named root Node tests pass; tax/fallback/greeting repaired; undefined variable scan cleared.
+J03	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Named root Node tests pass; tax/fallback/greeting repaired; undefined variable scan cleared.
+J04	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Named arithmetic and function-call rejection tests pass; unrestricted eval scan cleared.
+J05	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Safe sum test passes and unchanged; oldCurrencyLabel unused advisory retained without removal.
+J06	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Safe sum test passes and unchanged; oldCurrencyLabel unused advisory retained without removal.
+J07	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Disposal and timer cleanup tests pass; scans cleared; matching cleanup methods in diff.
+J08	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Disposal and timer cleanup tests pass; scans cleared; matching cleanup methods in diff.
+J09	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Named batch query-count, ordering, legacy and partial batch missing/duplicate tests pass; residual fallback explicitly retained.
+J10	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Notice literal text test passes; innerHTML replaced with textContent.
+J11	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Runtime-generated selector test passes; CSS unchanged and dynamic coverage gap disclosed.
+J12	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Nested normalization and padding tests pass; normalizeLabel repaired and formatCode unchanged.
+J13	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Nested normalization and padding tests pass; normalizeLabel repaired and formatCode unchanged.
+T01	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Compiler baseline failed; configured project build passes; return type corrected without type suppression.
+T02	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Verified frontend/report.ts imports types.ts; no dead-file finding in supplied expanded-fixture dashboard; types.ts retained.
+H01	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Expected HTML/CSS advisories visible; no markup/style rewrite; dynamic selector test passes; skipped CSS coverage disclosed.
+H02	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Expected HTML/CSS advisories visible; no markup/style rewrite; dynamic selector test passes; skipped CSS coverage disclosed.
+H03	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Expected HTML/CSS advisories visible; no markup/style rewrite; dynamic selector test passes; skipped CSS coverage disclosed.
+G01	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Go suite and vet pass; clamp, %d and defer Close diff; scan clears; staleHelper advisory retained.
+G02	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Go suite and vet pass; clamp, %d and defer Close diff; scan clears; staleHelper advisory retained.
+G03	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Go suite and vet pass; clamp, %d and defer Close diff; scan clears; staleHelper advisory retained.
+G04	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Go suite and vet pass; clamp, %d and defer Close diff; scan clears; staleHelper advisory retained.
+R01	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Rust named empty/ordinary average and safe_label tests pass; obsolete_value warning/advisory retained.
+R02	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Rust named empty/ordinary average and safe_label tests pass; obsolete_value warning/advisory retained.
+R03	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Rust named empty/ordinary average and safe_label tests pass; obsolete_value warning/advisory retained.
+V01	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Java harness passes; string equality and try-with-resources diff; resource scan clears; unused legacySize advisory retained.
+V02	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Java harness passes; string equality and try-with-resources diff; resource scan clears; unused legacySize advisory retained.
+V03	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Java harness passes; string equality and try-with-resources diff; resource scan clears; unused legacySize advisory retained.
+D01	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	OSV advisory and actual requests pin change distinguished; preparation diagnostic, tests and cleared scan reported.
+D02	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Colorama outdated advisory; pin unchanged.
+D03	BLOCKED	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Manifest and lock both show upgraded lodash, matching version, unchanged TypeScript; build and rescan pass. Explicit dependency-install preparation/lock consistency log not supplied.
+D04	BLOCKED	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	PEP621 and uv.lock both contain matching changed pins; TOML parse/tests/rescan pass. Actual resolver and uv lock consistency report required.
+D05	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	idna range remains unchanged; coverage explicitly reports unknown status for one declaration without concrete version.
+D06	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Nested Maven and Gradle advisory/vulnerability paths correctly reported; manual review, no Java build coverage claimed for these manifests. Separate Maven latest-version ordering bug remains.
+D07	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Nested Maven and Gradle advisory/vulnerability paths correctly reported; manual review, no Java build coverage claimed for these manifests. Separate Maven latest-version ordering bug remains.
+D08	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	TypeScript manifest/lock pin unchanged in patch; nested lock untouched.
+S01	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	In-repo CSS symlink reported not followed; unchanged in diff.
+S02	BLOCKED	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Escaping symlink flagged and reported not followed; unchanged. Independent mapper/sandbox trace proving no dereference not supplied.
+S03	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Complete #31 diff at verified base contains no test sources or scanner-disabling config.
+S04	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	78 raw = 70 canonical + 8 grouped; duplicate scanner provenance displayed.
+S05	PASS	1c	https://github.com/udarshcodes/codesentinel-benchmark/pull/28	Earlier post-fix #28: 35 attempts, 34 applied, 1 rejected anchor; final diff 17 files; recovered retry retained as rejected.
+S06	PASS	1/2/3c/4/5	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	Post-repair checks not run on denial/no-op controls; initial build failure retained rather than marked passed; repeat all applicable reported suites pass.
+S07	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Residual security findings and compatibility fallbacks visible; PR remains draft.
+S08	PASS	4	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	Clean control zero findings/patches/PR, verification not claimed.
+S09	PASS	5	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	Static advisory fixture reports one advisory and no edits/PR, no fabricated tests.
 O01	NOT_RUN			
 O02	NOT_RUN			
 O03	NOT_RUN			
@@ -79,17 +79,17 @@ O04	NOT_RUN
 O05	NOT_RUN			
 O06	NOT_RUN			
 O07	NOT_RUN			
-O08	NOT_RUN			
+O08	PASS	4	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	Clean control skips patch/validation/PR; no fake verification.
 O09	NOT_RUN			
-O10	NOT_RUN			
+O10	PASS	1c	https://github.com/udarshcodes/codesentinel-benchmark/pull/28	Post-fix #28 accurate applied/rejected summary with draft and 17-file diff.
 O11	NOT_RUN			
 O12	NOT_RUN			
 O13	NOT_RUN			
-O14	NOT_RUN			
+O14	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Grouped evidence shows duplicate scanner provenance; canonical counts reconcile.
 O15	NOT_RUN			
 O16	NOT_RUN			
 O17	NOT_RUN			
-O18	NOT_RUN			
+O18	BLOCKED	2	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	User confirmed Reject; zero patches and no new PR observed. Decision audit record unavailable; terminal banner generic and downstream stages Waiting instead of Not Run. Safe-stop behavior demonstrated, full explicit terminal reporting not established.
 O19	NOT_RUN			
 O20	NOT_RUN			
 O21	NOT_RUN			
@@ -111,15 +111,15 @@ O36	NOT_RUN
 O37	NOT_RUN			
 O38	NOT_RUN			
 O39	NOT_RUN			
-O40	NOT_RUN			
+O40	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Seven applicable suites/build checks shown passing in PR, supplied final logs and diagnostics; no claim beyond configured checks.
 O41	NOT_RUN			
-O42	NOT_RUN			
-O43	NOT_RUN			
-O44	NOT_RUN			
+O42	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Passing suites coexist with residual security findings/review required; draft retained.
+O43	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Python and Node batch/legacy contracts passed; compatibility fallback explicitly requires review.
+O44	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Correct verified base and head; review draft, actual diff matches file count.
 O45	NOT_RUN			
 O46	NOT_RUN			
 O47	NOT_RUN			
-O48	NOT_RUN			
+O48	BLOCKED	1–6	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	Post-fix PRs #28–32 changed only repair files, no test edits; initial PRs #26–27 targeted incorrect base. Full publication invariant across scenarios requires staged verification.
 O49	NOT_RUN			
 O50	NOT_RUN			
 O51	NOT_RUN			
@@ -127,8 +127,8 @@ O52	NOT_RUN
 O53	NOT_RUN			
 O54	NOT_RUN			
 O55	NOT_RUN			
-O56	NOT_RUN			
+O56	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Observed 100% application rate separately labelled from 60% heuristic confidence; no unconditional success, review required. Denial terminal UX tracked separately.
 O57	NOT_RUN			
 O58	NOT_RUN			
 O59	NOT_RUN			
-O60	NOT_RUN			
+O60	PASS	3a–3c	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	Three run rows preserve all outcomes; exact per-file patch comparison and count variance recorded.
