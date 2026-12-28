@@ -237,3 +237,11 @@ S02/O18/O48 remain BLOCKED. Prior evidence retained; no new security claim. Repe
 | Combined | 96 | 0 | 1 | 36 | 96/133 = 72.18% | 96/96 = 100% | 96/133 = 72.18% |
 
 No claim of complete operational coverage or vulnerability clearance. Remaining manual findings are deliberate safety decisions, not failed repairs. Next priority: staged operational validation and independent publication scenario coverage, not another identical fixture scan.
+
+
+## Operational audit — PR #43 opened
+
+- Independent source audit matched archived main `628e65c4a4200fe6a665d9c246dd9232f28b73a8` test blobs to successful CI [52324311779](https://github.com/udarshcodes/codesentinel/actions/runs/52324311779). Credited O11 and O16 at controlled CI scope; bounded retry routing and actual StateGraph counter, plus worker approval checkpoint/event and unchanged-workspace test. No other unexecuted cases upgraded.
+- [CodeSentinel PR #43](https://github.com/udarshcodes/codesentinel/pull/43) fixes publication retry: existing endpoint set QUEUED, unclaimable by dispatcher, cleared PR URL, and reset checkpoint as if security had executed. New authorized reopening only for known preflight failure on exact full SHA; transactional terminal row lock, dispatchable status, old lease invalidation, one-shot checkpoint consumption prior to publication; ambiguous push errors or existing PR are not retried; same-task dashboard reconnects. Controlled API/SQLite tests for 401/cross-task capabilities, invalid input queue count, 429 queue count, concurrent retry and review preservation. Local frontend 98 tests, lint and production build passed; Python syntax and remote blob verification passed. [Application checks 52333584333](https://github.com/udarshcodes/codesentinel/actions/runs/52333584333) pending. Backend integration and staged remote publication remain pending; no benchmark fixture mutations.
+
+Current ledger: **98 PASS, 0 FAIL, 1 BLOCKED, 34 NOT_RUN** (98/133 = 73.68% demonstrated; 25/60 operational; 73/73 fixture/safety). Pending new PR43 regression cases get no advance credit. O48 remains blocked. No additional identical fixture scan required solely for operational API changes.
