@@ -1,6 +1,6 @@
 # Results ledger
 
-Status: **three deployed runs recorded; full benchmark pending**. Local fixture baseline is recorded in README. Keep all runs, including failures and partial results.
+Status: **four deployed runs recorded; full benchmark pending**. Local fixture baseline is recorded in README. Keep all runs, including failures and partial results.
 
 | Run | Profile | CodeSentinel SHA | Fixture SHA | Raw findings | Canonical | Planned | Patch attempts | Applied | Rejected | Scan-cleared | Test-verified | Review | Duration | PR / outcome |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -9,7 +9,7 @@ Status: **three deployed runs recorded; full benchmark pending**. Local fixture 
 | 1c | benchmark-360 (after CodeSentinel PR #36) | ca8b2f6e2ed914f9f2c07871f137cccd457c7353 (merged main; deployed SHA not independently logged) | ea41ab041b2ce01bbdce2f2096cc5d23e12976c7 (verified PR base and PR body) | 76 | 68 | 32 | 35 | 34 | 1 | 17 | 12 | 10 | Not recorded | [Draft #28](https://github.com/udarshcodes/codesentinel-benchmark/pull/28); validation passed, security review required, correct PR base |
 | 2 | benchmark-360 denial | — | — | — | — | — | — | — | — | — | — | — | — | pending |
 | 3 | benchmark-360 repeat | — | — | — | — | — | — | — | — | — | — | — | — | pending |
-| 4 | clean-control | — | — | — | — | — | — | — | — | — | — | — | — | pending |
+| 4 | clean-control | Not independently logged | 0244895a7c78007da2c224b565daf50efc87fdfb (current default fixture; checkout SHA not shown) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | Not recorded | No PR required; expected no-change outcome |
 | 5 | static-advisory | — | — | — | — | — | — | — | — | — | — | — | — | pending |
 | 6 | main historical comparison | — | — | — | — | — | — | — | — | — | — | — | — | pending |
 
@@ -55,3 +55,9 @@ Read actual results before setting a conclusion. Record gaps, reproduction steps
 - All seven reported verification checks passed again: TypeScript build, Python (26), root Node.js (14), nested Node.js (2), Go, Rust (3), Java harness; four build commands passed. 45 individually counted runtime tests plus Go/Java successes. Deferred TypeScript/Rust checks subsequently validated by project builds. Same security residuals and scope limitations as run 1b; draft review correctly retained.
 - **Publication fix confirmed:** draft #28 targets `benchmark-360` at `ea41ab041b2ce01bbdce2f2096cc5d23e12976c7`, which matches the analyzed base printed in the PR body. Head `fee0ec81539122f8c36765daafe679b369d064d4`; GitHub PR lists exactly 17 changed files, matching dashboard and PR diff summary. Inspected changed-file list: no test files, fixture metadata or symlink changes. Do not merge the draft; preserve seeded fixtures for future repeat runs.
 - One fewer low-severity/advisory finding and one recovered patch retry vs run 1b; functional and security disposition totals remain stable. This is a cross-version repeat, not a controlled same-version reproducibility measurement. Approval denial, clean-control, static-advisory, controlled repetitions, full case scoring and wall-clock duration remain pending.
+
+## Clean-control run (2026-12-28, user-reported)
+
+- User dashboard reports 0 raw/canonical findings, 0 advisories, 0 repair plans, 0 attempts, 0 applied/rejected patches and 0 modified files. Result: analysis complete, no automatic changes. Confidence N/A; testing and security verification not run; PR generation not required. Supplemental LLM review reports 2/2 source files (first 5000 characters each). No new benchmark PR was found after #28 at the time of review.
+- [Clean-control fixture](https://github.com/udarshcodes/codesentinel-benchmark/tree/clean-control) at 0244895a7c78007da2c224b565daf50efc87fdfb is described as minimal static QA with no seeded defects, dependencies or runtime scripts; current default README matches the control. Exact run checkout SHA, deployed SHA and elapsed duration are not independently logged.
+- Expected negative-control no-action behavior observed: zero reported false-positive findings and no unnecessary PR for this fixture. A single negative-control run is not a general false-positive rate or proof of complete security coverage. No repair tests executed or security verification claimed. Continue with static-advisory, denial and controlled repeats.
