@@ -83,8 +83,8 @@ O08	PASS	4	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-
 O09	NOT_RUN			
 O10	PASS	1c	https://github.com/udarshcodes/codesentinel-benchmark/pull/28	Post-fix #28 accurate applied/rejected summary with draft and 17-file diff.
 O11	NOT_RUN			
-O12	NOT_RUN			
-O13	NOT_RUN			
+O12	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	CI-scope: dependency transaction rollback regressions restore manifest/lock and require manual review on conflict; real uv resolver exercised separately, conflict controlled/mocked; not deployed staging evidence.
+O13	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	CI-scope: controlled unavailable scanner/OSV paths report incomplete coverage rather than verification; mocked offline failure.
 O14	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Grouped evidence shows duplicate scanner provenance; canonical counts reconcile.
 O15	NOT_RUN			
 O16	NOT_RUN			
@@ -96,7 +96,7 @@ O21	NOT_RUN
 O22	NOT_RUN			
 O23	NOT_RUN			
 O24	NOT_RUN			
-O25	NOT_RUN			
+O25	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	CI-scope: event fencing and stale-worker race/completion regressions reject stale writes.
 O26	NOT_RUN			
 O27	NOT_RUN			
 O28	NOT_RUN			
@@ -106,13 +106,13 @@ O31	NOT_RUN
 O32	NOT_RUN			
 O33	NOT_RUN			
 O34	NOT_RUN			
-O35	NOT_RUN			
-O36	NOT_RUN			
-O37	NOT_RUN			
-O38	NOT_RUN			
-O39	NOT_RUN			
+O35	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	CI-scope: real Docker network isolation integration (offline network mode and blocked outbound access); controlled registry preparation and manifest-only mount regressions.
+O36	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	CI-scope: malicious-repository, safe-path and protected-file regression cases; does not independently establish fixture S02 no-dereference trace.
+O37	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	CI-scope: real Docker sandbox timeout, output bounding and cleanup harness passes.
+O38	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	CI-scope: unsupported direct URL/VCS install inputs and untrusted lifecycle scripts prevented in dependency-preparation regression tests.
+O39	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	CI-scope: synthetic credential isolation and redaction regressions, not tests using real production credentials.
 O40	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Seven applicable suites/build checks shown passing in PR, supplied final logs and diagnostics; no claim beyond configured checks.
-O41	NOT_RUN			
+O41	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	CI-scope: validator regressions for no tests, missing toolchain and build failure distinguish nonverified outcomes; no production fault injection.
 O42	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Passing suites coexist with residual security findings/review required; draft retained.
 O43	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Python and Node batch/legacy contracts passed; compatibility fallback explicitly requires review.
 O44	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Correct verified base and head; review draft, actual diff matches file count.
@@ -128,7 +128,7 @@ O53	NOT_RUN
 O54	NOT_RUN			
 O55	NOT_RUN			
 O56	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Observed 100% application rate separately labelled from 60% heuristic confidence; no unconditional success, review required. Denial terminal UX tracked separately.
-O57	NOT_RUN			
-O58	NOT_RUN			
-O59	NOT_RUN			
+O57	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	Post-merge backend CI: 704 tests passed, 56 subtests passed; no skips reported.
+O58	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	Post-merge frontend CI: 96 tests in 13 files passed; lint and production build passed.
+O59	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	Post-merge backend CI ran Docker sandbox integration tests; no skips reported.
 O60	PASS	3a–3c	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	Three run rows preserve all outcomes; exact per-file patch comparison and count variance recorded.
