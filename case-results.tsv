@@ -98,7 +98,7 @@ O23	PASS	CI-52334354077	https://github.com/udarshcodes/codesentinel/actions/runs
 O24	NOT_RUN			
 O25	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	CI-scope: event fencing and stale-worker race/completion regressions reject stale writes.
 O26	NOT_RUN			
-O27	NOT_RUN			
+O27	NOT_RUN	52478913387	https://github.com/udarshcodes/codesentinel/actions/runs/52478913387	Production smoke: unauthenticated telemetry returns 401, admin UI responds 200; login/logout and credential logging acceptance not fully exercised.
 O28	PASS	CI-52334354077	https://github.com/udarshcodes/codesentinel/actions/runs/52334354077	CI-scope: test_rate_limited_request_does_not_create_a_third_job exercises two 200s and one 429, exactly two job creations and dispatches; frontend App.analyze.test.jsx handles 429 with visible error and reenabled Analyze. No live quota consumption.
 O29	FAIL	52463959644 / 52464900652 / CI-52466390486	https://github.com/udarshcodes/codesentinel/actions/runs/52464900652	Historical live false capacity wait remains FAIL; PR #50 merged and main CI passes classification regression. Genuine 429 recovery and deployed post-fix scan not yet verified.
 O30	NOT_RUN	CI-52476280013	https://github.com/udarshcodes/codesentinel/actions/runs/52476280013	Merged local subprocess kill, durable checkpoint and stale lease recovery regression passed; staging worker termination not run.
@@ -122,11 +122,11 @@ O47	NOT_RUN	CI-52334354077	https://github.com/udarshcodes/codesentinel/actions/r
 O48	BLOCKED	1–12 / CI-52324311779	https://github.com/udarshcodes/codesentinel-benchmark/pull/37	Latest #37 exact pinned merge base ea41ab0, one commit, 17 repair files; no test/config suppression in diff, no unrelated edits. CI guards staged/unstaged failure, persisted test-file edits, inline Rust test edits, manifest config edits. Initial #26–27 wrong base; full invariant across remaining staged publication scenarios still not established.
 O49	NOT_RUN			
 O50	NOT_RUN			
-O51	NOT_RUN			
+O51	NOT_RUN	52478913387	https://github.com/udarshcodes/codesentinel/actions/runs/52478913387	Landing navigation and analyze form operate at 390/768/1024/1440px; dashboard sticky navigation, scroll-to-PR and back-to-top still unverified.
 O52	NOT_RUN			
 O53	NOT_RUN			
-O54	NOT_RUN			
-O55	NOT_RUN			
+O54	NOT_RUN	52478913387	https://github.com/udarshcodes/codesentinel/actions/runs/52478913387	Landing page no horizontal overflow and navigation usable at four widths; dashboard theme and WebGL-disabled fallback remain unverified.
+O55	NOT_RUN	52478913387	https://github.com/udarshcodes/codesentinel/actions/runs/52478913387	Invalid non-GitHub URL rejected inline; form remains available and no uncaught UI errors. Browser timeout and 429 simulation remain unverified.
 O56	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Observed 100% application rate separately labelled from 60% heuristic confidence; no unconditional success, review required. Denial terminal UX tracked separately.
 O57	PASS	CI-52476280013	https://github.com/udarshcodes/codesentinel/actions/runs/52476280013	Main e75af135: 796 backend tests and 96 subtests pass.
 O58	PASS	CI-52476280013	https://github.com/udarshcodes/codesentinel/actions/runs/52476280013	Main e75af135: 100 frontend tests (13 files), lint and production build pass.
