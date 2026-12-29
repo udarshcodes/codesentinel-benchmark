@@ -101,9 +101,9 @@ O26	NOT_RUN
 O27	NOT_RUN			
 O28	PASS	CI-52334354077	https://github.com/udarshcodes/codesentinel/actions/runs/52334354077	CI-scope: test_rate_limited_request_does_not_create_a_third_job exercises two 200s and one 429, exactly two job creations and dispatches; frontend App.analyze.test.jsx handles 429 with visible error and reenabled Analyze. No live quota consumption.
 O29	FAIL	52463959644 / 52464900652 / CI-52466390486	https://github.com/udarshcodes/codesentinel/actions/runs/52464900652	Historical live false capacity wait remains FAIL; PR #50 merged and main CI passes classification regression. Genuine 429 recovery and deployed post-fix scan not yet verified.
-O30	NOT_RUN	local PR #51	https://github.com/udarshcodes/codesentinel/pull/51	Local subprocess killed after durable checkpoint, lease aged, replacement recovers and stale claimant rejected; actual staging worker termination not run.
-O31	NOT_RUN	local PR #51	https://github.com/udarshcodes/codesentinel/pull/51	Fresh process replays durable SQLite events; actual deployed API restart and UI comparison not run.
-O32	NOT_RUN	local PR #51	https://github.com/udarshcodes/codesentinel/pull/51	Three concurrent jobs have isolated DB state/event streams in local test; complete parallel credential/workspace isolation not yet verified.
+O30	NOT_RUN	CI-52476280013	https://github.com/udarshcodes/codesentinel/actions/runs/52476280013	Merged local subprocess kill, durable checkpoint and stale lease recovery regression passed; staging worker termination not run.
+O31	NOT_RUN	CI-52476280013	https://github.com/udarshcodes/codesentinel/actions/runs/52476280013	Merged fresh-process durable SQLite replay regression passed; deployed API restart and UI comparison not run.
+O32	NOT_RUN	CI-52476280013	https://github.com/udarshcodes/codesentinel/actions/runs/52476280013	Merged three-job DB and event isolation regression passed; full credential and workspace isolation in parallel deployment not verified.
 O33	NOT_RUN	CI-52385370768	https://github.com/udarshcodes/codesentinel/actions/runs/52385370768	Historical replay disconnect cleanup and cursor checks passed; browser outage/reconnect scenario not run.
 O34	PASS	CI-52385370768	https://github.com/udarshcodes/codesentinel/actions/runs/52385370768	Controlled CI: durable async SSE replay tests assert ordered DB events despite out-of-order wakeups, terminal stop and obsolete terminal suppression; event consistency and worker fencing regressions also passed.
 O35	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	CI-scope: real Docker network isolation integration (offline network mode and blocked outbound access); controlled registry preparation and manifest-only mount regressions.
@@ -116,7 +116,7 @@ O41	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs
 O42	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Passing suites coexist with residual security findings/review required; draft retained.
 O43	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Python and Node batch/legacy contracts passed; compatibility fallback explicitly requires review.
 O44	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Correct verified base and head; review draft, actual diff matches file count.
-O45	NOT_RUN	PR #51	https://github.com/udarshcodes/codesentinel/pull/51	Net-zero replay publication regression added; syntax checked only, awaits CI.
+O45	PASS	CI-52476280013	https://github.com/udarshcodes/codesentinel/actions/runs/52476280013	Real temporary Git net-zero replay regression passed: no push, no PR, temporary publication workspace removed; remote calls mocked.
 O46	PASS	CI-52334354077	https://github.com/udarshcodes/codesentinel/actions/runs/52334354077	CI-scope: test_author_marks_only_proven_preflight_failure_retryable and test_ambiguous_push_failure_cannot_be_retried simulate GitHub permission/network failure in actual PR author; explicit failure/no URL, safe retry only before publication on a pinned SHA, ambiguous push blocks repeat. No live GitHub outage injected.
 O47	NOT_RUN	CI-52334354077	https://github.com/udarshcodes/codesentinel/actions/runs/52334354077	PR43 merged; CI verified one-shot dispatch, checked pinned SHA, preserved review evidence, rejected existing PR/ambiguous push and durably consumed retry. Successful retry publication with independently verified head and review state remains unexecuted.
 O48	BLOCKED	1–12 / CI-52324311779	https://github.com/udarshcodes/codesentinel-benchmark/pull/37	Latest #37 exact pinned merge base ea41ab0, one commit, 17 repair files; no test/config suppression in diff, no unrelated edits. CI guards staged/unstaged failure, persisted test-file edits, inline Rust test edits, manifest config edits. Initial #26–27 wrong base; full invariant across remaining staged publication scenarios still not established.
@@ -128,7 +128,7 @@ O53	NOT_RUN
 O54	NOT_RUN			
 O55	NOT_RUN			
 O56	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Observed 100% application rate separately labelled from 60% heuristic confidence; no unconditional success, review required. Denial terminal UX tracked separately.
-O57	PASS	CI-52466390486	https://github.com/udarshcodes/codesentinel/actions/runs/52466390486	Main fe8d285: 786 backend tests and 96 subtests pass.
-O58	PASS	CI-52466390486	https://github.com/udarshcodes/codesentinel/actions/runs/52466390486	Main fe8d285: 100 frontend tests across 13 files pass; lint and production build succeed.
-O59	PASS	CI-52466390486	https://github.com/udarshcodes/codesentinel/actions/runs/52466390486	Main backend CI passed including sandbox regression suite; earlier live worker capability also passed.
+O57	PASS	CI-52476280013	https://github.com/udarshcodes/codesentinel/actions/runs/52476280013	Main e75af135: 796 backend tests and 96 subtests pass.
+O58	PASS	CI-52476280013	https://github.com/udarshcodes/codesentinel/actions/runs/52476280013	Main e75af135: 100 frontend tests (13 files), lint and production build pass.
+O59	PASS	CI-52476280013	https://github.com/udarshcodes/codesentinel/actions/runs/52476280013	Main e75af135: backend and pinned production sandbox integration suite passed; earlier worker capability passed.
 O60	PASS	3a–3c	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	Three run rows preserve all outcomes; exact per-file patch comparison and count variance recorded.
