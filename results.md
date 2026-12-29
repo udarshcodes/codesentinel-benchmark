@@ -305,3 +305,11 @@ Workflow duration is derived from GitHub run_started_at to updated_at; worker in
 | Combined | 106 | 1 | 1 | 25 | 106/133 = 79.70% |
 
 Coverage 107/133 = 80.45%; executed pass rate 106/107 = 99.07%. Pending #50 does not get advance credit. Release readiness requires resolving O29 and verifying the remaining live scenarios; the product is not certified production-ready by this ledger.
+
+
+## Post-PR #50 operational and release-readiness checkpoint (2026-12-29)
+
+- PR #50 merged at `fe8d2855413b1f62b03fd32baa0b3678591a240a`. [Post-merge application checks](https://github.com/udarshcodes/codesentinel/actions/runs/52466390486) passed: 786 backend tests, 96 subtests, 100 frontend tests (13 files), lint and build. Backend and static web app deployment workflows succeeded; this is not a deployed end-to-end smoke test.
+- [PR #51](https://github.com/udarshcodes/codesentinel/pull/51) consolidates workspace recovery hardening, actual local Git reconstruction tests, subprocess termination/replay, stale lease rejection and concurrent SQLite event/state isolation. Nine targeted tests passed locally. Net-zero publication regression syntax checked only; full PR CI pending. No production worker or API was interrupted.
+- Step 3/4 controlled evidence improved, but live restart, quota recovery, credential isolation and publication/browser scenarios remain pending. Step 5 historical cost and timing evidence above is unchanged; no new cost incurred by a full benchmark rerun. Step 6 evidence report updated; Step 7 release remains gated by operational evidence. PR #33 untouched. Step 2 remains administratively complete with ValetTrack waived.
+- O29 remains historical FAIL until a real post-fix run demonstrates the expected behavior; O30/O31/O32/O45 retain NOT_RUN at their full acceptance scope. No new pass credit assigned for narrower local tests. Combined result remains **106 PASS, 1 FAIL, 1 BLOCKED, 25 NOT_RUN (79.70% of 133)**.
