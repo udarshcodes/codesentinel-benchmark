@@ -75,7 +75,7 @@ S09	PASS	5	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-
 O01	NOT_RUN			
 O02	PASS	CI-52334354077	https://github.com/udarshcodes/codesentinel/actions/runs/52334354077	CI-scope: test_operational_publication_retry.test_input_rejections_never_queue_or_dispatch exercises malformed, non-GitHub and branch URLs through FastAPI; all return 400, no job creation or worker dispatch.
 O03	NOT_RUN			
-O04	NOT_RUN			
+O04	PASS	52464900652	https://github.com/udarshcodes/codesentinel/actions/runs/52464900652	Live worker input COMMIT_SHA and RepoMapper checked-out commit both e5f4da303b24a6c866df43a8d393a5dcc66ef4fb; scoped to ValetTrack resume.
 O05	NOT_RUN			
 O06	NOT_RUN			
 O07	NOT_RUN			
@@ -92,7 +92,7 @@ O17	NOT_RUN
 O18	PASS	2/7 / CI-52324311779	https://github.com/udarshcodes/codesentinel/actions/runs/52324311779	Prior production denial screenshot showed terminal denial, downstream Not Run, zero attempts/files, latest PR unchanged. CI test_approval_rejection_flow independently checks persisted decision, consumed credential, audit event, zero model and PR invocation, unchanged Git status and source bytes in isolated repo. Not a production DB dump.
 O19	NOT_RUN			
 O20	NOT_RUN			
-O21	NOT_RUN			
+O21	PASS	CI-52385370768	https://github.com/udarshcodes/codesentinel/actions/runs/52385370768	Controlled CI: test_concurrent_approval asserts exactly one of three concurrent submissions succeeds and two fail.
 O22	PASS	CI-52334354077	https://github.com/udarshcodes/codesentinel/actions/runs/52334354077	CI-scope: test_view_and_retry_require_task_specific_bearer uses real API and SQLite state; missing and wrong view capability return 401 with no repository disclosed; correct token succeeds.
 O23	PASS	CI-52334354077	https://github.com/udarshcodes/codesentinel/actions/runs/52334354077	CI-scope: same test creates two distinct tasks/capabilities; cross-task view and retry denied with 401, no dispatch.
 O24	NOT_RUN			
@@ -100,12 +100,12 @@ O25	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs
 O26	NOT_RUN			
 O27	NOT_RUN			
 O28	PASS	CI-52334354077	https://github.com/udarshcodes/codesentinel/actions/runs/52334354077	CI-scope: test_rate_limited_request_does_not_create_a_third_job exercises two 200s and one 429, exactly two job creations and dispatches; frontend App.analyze.test.jsx handles 429 with visible error and reenabled Analyze. No live quota consumption.
-O29	NOT_RUN			
-O30	NOT_RUN			
-O31	NOT_RUN			
+O29	FAIL	52463959644 / 52464900652	https://github.com/udarshcodes/codesentinel/actions/runs/52464900652	Live first-agent pause and same-task redispatch verified; actual provider JSON validation errors and fallback 404 model_not_found wrongly classified as quota wait. No forward progress; PR #50 pending. Genuine 429 recovery remains unverified live.
+O30	NOT_RUN	CI-52385370768	https://github.com/udarshcodes/codesentinel/actions/runs/52385370768	Controlled CI exercises stale heartbeat and concurrent reclaim, but controlled terminated worker in staging not run.
+O31	NOT_RUN	CI-52385370768	https://github.com/udarshcodes/codesentinel/actions/runs/52385370768	Actual DB plus cross-process durable stream test passes; real API restart not yet executed.
 O32	NOT_RUN			
-O33	NOT_RUN			
-O34	NOT_RUN			
+O33	NOT_RUN	CI-52385370768	https://github.com/udarshcodes/codesentinel/actions/runs/52385370768	Historical replay disconnect cleanup and cursor checks passed; browser outage/reconnect scenario not run.
+O34	PASS	CI-52385370768	https://github.com/udarshcodes/codesentinel/actions/runs/52385370768	Controlled CI: durable async SSE replay tests assert ordered DB events despite out-of-order wakeups, terminal stop and obsolete terminal suppression; event consistency and worker fencing regressions also passed.
 O35	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	CI-scope: real Docker network isolation integration (offline network mode and blocked outbound access); controlled registry preparation and manifest-only mount regressions.
 O36	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	CI-scope: malicious-repository, safe-path and protected-file regression cases; does not independently establish fixture S02 no-dereference trace.
 O37	PASS	CI-52289003725	https://github.com/udarshcodes/codesentinel/actions/runs/52289003725	CI-scope: real Docker sandbox timeout, output bounding and cleanup harness passes.
@@ -128,7 +128,7 @@ O53	NOT_RUN
 O54	NOT_RUN			
 O55	NOT_RUN			
 O56	PASS	3c	https://github.com/udarshcodes/codesentinel-benchmark/pull/31	Observed 100% application rate separately labelled from 60% heuristic confidence; no unconditional success, review required. Denial terminal UX tracked separately.
-O57	PASS	CI-52324311779	https://github.com/udarshcodes/codesentinel/actions/runs/52324311779	Post-merge backend CI: 743 tests passed, 96 subtests passed, no skips reported; tested main 628e65c4.
-O58	PASS	CI-52324311779	https://github.com/udarshcodes/codesentinel/actions/runs/52324311779	Post-merge frontend CI: 96 tests, 13 files passed; lint and production build passed.
-O59	PASS	CI-52324311779	https://github.com/udarshcodes/codesentinel/actions/runs/52324311779	Post-merge backend CI pulled production sandbox reference, executed full backend and sandbox suite, no skips reported. Includes real escaping symlink containment.
+O57	PASS	CI-52385370768	https://github.com/udarshcodes/codesentinel/actions/runs/52385370768	Main 0a9792d: 780 backend tests + 96 subtests pass, no skips printed in summary.
+O58	PASS	CI-52385370768	https://github.com/udarshcodes/codesentinel/actions/runs/52385370768	Main 0a9792d: 100 frontend tests across 13 files pass; lint and production build succeed.
+O59	PASS	CI-52385370768	https://github.com/udarshcodes/codesentinel/actions/runs/52385370768	Main backend CI passed, including production sandbox capability and regression suite; no skips reported. Live worker capability verification also passed.
 O60	PASS	3a–3c	https://github.com/udarshcodes/codesentinel-benchmark/blob/benchmark-360-evidence/results.md	Three run rows preserve all outcomes; exact per-file patch comparison and count variance recorded.

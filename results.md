@@ -279,3 +279,29 @@ Executed pass rate: 103/103 = 100%. The historical ledger is retained; this is t
 PR #44's initial CI recorded 761 passed and 2 real Docker output-flood failures (96 subtests passed). The fixes disabled persistent container logs, preserved bounded attached capture, and enlarged the bounded cleanup window. [Corrected application checks 52337343346](https://github.com/udarshcodes/codesentinel/actions/runs/52337343346) passed all 763 backend tests and 96 subtests, with frontend CI also successful. PR #44 merged at 7a218af2fabc846c9ea0845a11abcc7f1740ff79. O37's broader daemon-outage regression has now been checked in CI; no new case credit because O37 was already counted.
 
 [PR #45](https://github.com/udarshcodes/codesentinel/pull/45) fixes replay cursor advancement, durable cross-process event delivery, obsolete terminal replay after publication retry, task-switch isolation and stale snapshot responses. Four local SQLite async-stream regressions and all 100 frontend tests passed; lint and build passed. Full backend integration CI, actual API restart and browser network simulation remain unverified. O31/O33/O34/O53 require their respective evidence; do not credit this pending PR yet. Cumulative result remains **103 PASS, 0 FAIL, 1 BLOCKED, 29 NOT_RUN (77.44% of 133 cases)**.
+
+
+## Post-PR #49 operational checkpoint (2026-12-29)
+
+- [PR #49](https://github.com/udarshcodes/codesentinel/pull/49) merged into main `0a9792d866941cf8b18db555f87aafdde4a60f01`; [application checks](https://github.com/udarshcodes/codesentinel/actions/runs/52385370768) succeeded: 780 backend tests, 96 subtests and 100 frontend tests in 13 files passed; frontend lint/build and backend sandbox CI passed. Deployment trigger and static web app workflows are successful. PR #33 is outside the current work scope.
+- User's Step 2 real-world scan phase is administratively complete with ValetTrack completion waived, not a 3/3 successful scan claim. QuantumLens: 8 investigated findings, 6 advisory and 2 manual reviews, no automatic changes or validation. Setu: 25 raw, 23 investigated, 2 dismissed, 6/7 attempts applied, 4 Python tests passed, 3 dependency reviews remain and one incompatible patch rejected. ValetTrack: [initial worker](https://github.com/udarshcodes/codesentinel/actions/runs/52463959644) and [resumed worker](https://github.com/udarshcodes/codesentinel/actions/runs/52464900652) executed the same task; persisted WAITING_FOR_LLM_CAPACITY then redispatched, with matching pinned commit e5f4da303b24a6c866df43a8d393a5dcc66ef4fb. Both primary models reported JSON validation failures, and the configured fallback reported 404 model_not_found. This was wrongly classified as capacity exhaustion; worker exit success is not analysis completion. O29 is FAIL, not a passing live 429 recovery. [PR #50](https://github.com/udarshcodes/codesentinel/pull/50) adds outcome classification and six locally passing mocked-provider tests; pending full CI and live verification.
+- O04 now PASS (pinned live checkout). O21 and O34 now PASS at controlled CI scope (concurrent approval uniqueness and actual DB replay/order/terminal tests). O30/O31/O33 remain NOT_RUN for their live staging/browser scenarios; existing CI tests provide narrower evidence. O32 and O48 remain unverified/blocked respectively. No fixture changes.
+
+### Cost and timing evidence (Step 5, partial)
+
+| Worker run | Repository / attempt | Workflow start-to-last-update | Worker-start to pipeline-complete | Outcome |
+|---|---|---:|---:|---|
+| [52361711626](https://github.com/udarshcodes/codesentinel/actions/runs/52361711626) | QuantumLens | 97 s | ~22 s | No automatic changes |
+| [52361756132](https://github.com/udarshcodes/codesentinel/actions/runs/52361756132) | Setu | 256 s | ~171 s | Review required |
+| [52463959644](https://github.com/udarshcodes/codesentinel/actions/runs/52463959644) | ValetTrack initial | 87 s | Not completed | Paused |
+| [52464900652](https://github.com/udarshcodes/codesentinel/actions/runs/52464900652) | ValetTrack resumed | 88 s | Not completed | Paused again |
+
+Workflow duration is derived from GitHub run_started_at to updated_at; worker intervals use log timestamps. These are not API-acceptance-to-terminal latency, nor a controlled load test. Cost snapshot already documented in [CodeSentinel README](https://github.com/udarshcodes/codesentinel/blob/0a9792d866941cf8b18db555f87aafdde4a60f01/README.md): INR 3,974.62 / 116 jobs = INR 34.26 allocated Azure cost per recorded job (USD 42.10 total, USD 0.363/job); Groq, Neon and GitHub Actions costs excluded. No all-in or marginal cost claim.
+
+| Scope | PASS | FAIL | BLOCKED | NOT_RUN | Demonstrated pass fraction |
+|---|---:|---:|---:|---:|---:|
+| Fixture/safety | 73 | 0 | 0 | 0 | 73/73 = 100% |
+| Operational | 33 | 1 | 1 | 25 | 33/60 = 55.00% |
+| Combined | 106 | 1 | 1 | 25 | 106/133 = 79.70% |
+
+Coverage 107/133 = 80.45%; executed pass rate 106/107 = 99.07%. Pending #50 does not get advance credit. Release readiness requires resolving O29 and verifying the remaining live scenarios; the product is not certified production-ready by this ledger.
